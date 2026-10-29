@@ -167,6 +167,7 @@ figcaption { margin-top: .8rem; max-width: 72ch; font-size: var(--step--1); colo
 .keys { display: flex; flex-wrap: wrap; gap: .6rem 2.4rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
 .keys li b { display: block; font-size: var(--step-2); font-weight: 720; font-stretch: 80%; }
 .keys li span { font-size: var(--step--1); color: var(--ink-2); }
+.onward { margin: 2rem 0 0; font-size: var(--step-1); font-weight: 650; }
 .note { font-size: var(--step--1); color: var(--ink-2); max-width: 70ch; }
 footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .75rem; color: var(--ink-2); }
 
@@ -220,18 +221,18 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
 
   <nav aria-label="Sections">
     <ul>
+      <li><a href="#method">Background<small>How it was measured</small></a></li>
       <li><a href="#overview">Overview<small>Findings so far</small></a></li>
       <li><a href="#drift">Wafer-to-wafer drift<small>Fig. 1</small></a></li>
       <li><a href="#wafer">Across the wafer<small>Figs. 2–3</small></a></li>
       <li><a href="#edge">Edge vs centre<small>Fig. 5</small></a></li>
-      <li><a href="#method">How it was measured<small>Schematic</small></a></li>
       <li class="sep">Appendix</li>
       <li><a href="#signals">Machine signals<small>Fig. 4, exploratory</small></a></li>
     </ul>
   </nav>
 
   <main>
-    <section id="overview">
+    <section id="overview" hidden>
       <h2>What we have found so far</h2>
       <p class="lede p">A plasma etcher cut into 88 test wafers, ten at a time. We measured how deep it went at 89 spots on each one. Two things vary: each wafer comes out a little shallower than the one before, and the edge of every wafer etches far deeper than the middle.</p>
       <p class="lede t">Public Bosch DRIE dataset (Zenodo 17122442): 10 lots, 88 wafers × 89 metrology sites, 5 Hz process logs. Response: Si etch depth. Results below are observational; process-signal models are exploratory.</p>
@@ -310,12 +311,16 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
       <p class="note">The maps show an earlier and larger decline at the edge, followed by the centre. They do not show anything physically moving inward.</p>
     </section>
 
-    <section id="method" hidden>
-      <h2>How it was measured</h2>
-      <div id="bosch-cycle"></div>
+    <section id="method">
+      <h2>Background: how it was measured</h2>
+      <p class="lede p">Before the findings, here is what was done. Silicon wafers were etched by a plasma machine, ten in a row, and the depth was measured at 89 spots on each wafer. Every number on this site is one of those depths.</p>
+      <p class="lede t">Bosch DRIE on 200 mm Si(100) test wafers (SPTS Rapier), lots of 10 wafers after a chamber conditioning step; Si etch depth from profilometer step height minus remaining SiO₂ at 89 masked sites per wafer.</p>
       <figure class="p"><img src="figs/00b_measurement_schematic_simple.png" alt="Illustrated four-step explanation: protected squares, plasma etching, measuring the step, ten discs in a row."></figure>
       <figure class="t"><img src="figs/00_measurement_schematic.png" alt="Technical schematic: wafer site map, mask before etch, Bosch cycle timing, cross-section with profilometer and interferometer measurements.">
         <figcaption>Si etch depth = profilometer step height − remaining SiO₂ (interferometer). 89 sites on a 19 mm grid; 100 Bosch cycles of 4.5 s SF₆ + 1.5 s C₄F₈.</figcaption></figure>
+      <h3>One etch, step by step</h3>
+      <div id="bosch-cycle"></div>
+      <p class="onward"><a href="#overview">Next: what we found →</a></p>
     </section>
 
     <section id="signals" hidden>
@@ -424,7 +429,7 @@ try { if (localStorage.getItem('drie-light') === 'white') setLight(true); } catc
 /* sections */
 const ids = ['overview', 'drift', 'wafer', 'edge', 'method', 'signals'];
 function route() {
-  const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+  const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'method';
   ids.forEach(s => document.getElementById(s).hidden = s !== id);
   const sec = document.getElementById(id);
   if (!reduce) {
