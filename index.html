@@ -1261,7 +1261,7 @@ window.DRIE_EDGE = {"sites": [[-19.0, 95.0], [0.0, 95.0], [19.0, 95.0], [-57.0, 
   var ease = bez(0.16, 1, 0.3, 1);
 
   /* ---------- state + render ---------- */
-  var pos = 10, cur = Float32Array.from(D.delta['10']), raf = 0, timer = 0, playing = false, size = 0;
+  var pos = 1, cur = Float32Array.from(D.delta['1']), raf = 0, timer = 0, playing = false, size = 0;
 
   function paintGrid(vals) {
     var px = img.data;
@@ -1350,6 +1350,19 @@ window.DRIE_EDGE = {"sites": [[-19.0, 95.0], [0.0, 95.0], [19.0, 95.0], [-57.0, 
   range.addEventListener('input', function () { if (playing) setPlaying(false); goTo(+range.value); });
 
   readout(pos);
+  range.value = pos;
+
+  /* autoplay from wafer 1 each time the section opens (never with reduced motion) */
+  if ('IntersectionObserver' in window && !reduceMQ.matches) {
+    var shown = false;
+    new IntersectionObserver(function (es) {
+      var vis = es[0].isIntersecting;
+      if (vis && !shown) {
+        shown = true; setPlaying(false); goTo(1);
+        setPlaying(true); timer = setTimeout(tick, STEP);
+      } else if (!vis && shown) { shown = false; setPlaying(false); }
+    }, { threshold: 0.35 }).observe(mount);
+  }
 })();
 
 </script>
