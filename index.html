@@ -676,9 +676,9 @@ window.DRIE_EDGE = {"sites": [[-19.0, 95.0], [0.0, 95.0], [19.0, 95.0], [-57.0, 
   var CYCLES = 100, T_ETCH = 4.5, T_PASS = 1.5, T_CYC = T_ETCH + T_PASS, T_IGN = 1;
   var T_END = T_IGN + CYCLES * T_CYC;          /* 601 s */
   var DEPTH_UM = 43.7;                          /* lot-adjusted mean final depth */
-  var SCREEN_PER_CYCLE = 0.7;                   /* on-screen seconds per 6 s cycle */
+  var SCREEN_PER_CYCLE = 0.35;                  /* on-screen seconds per 6 s cycle (full run ≈ 35 s) */
   var RATE = T_CYC / SCREEN_PER_CYCLE;          /* real s per screen s */
-  var IGN_RATE = 2;                             /* ignition stretched to 0.5 s on screen */
+  var IGN_RATE = 4;                             /* ignition stretched to 0.25 s on screen */
   var CYC_PER_SCALLOP = 5;                      /* one drawn scallop per 5 cycles (legibility) */
   var CLEAR = 0.12;                             /* fraction of an etch step spent clearing the floor film */
 
@@ -724,7 +724,7 @@ window.DRIE_EDGE = {"sites": [[-19.0, 95.0], [0.0, 95.0], [19.0, 95.0], [-57.0, 
         '<div class="bc-track" aria-hidden="true"><i></i></div>' +
         '<p class="bc-cap">' +
           '<span class="p">The machine alternates two steps a hundred times: a gas digs into the silicon, then a coating protects the walls so the hole goes straight down. Wall ripples exaggerated, not to scale.</span>' +
-          '<span class="t">100 cycles of 4.5 s SF₆ etch + 1.5 s C₄F₈ passivation; mean final depth ≈ 43.7 µm; scallops exaggerated (one drawn per 5 cycles), not to scale. Animation runs at about 8.6× real time.</span>' +
+          '<span class="t">100 cycles of 4.5 s SF₆ etch + 1.5 s C₄F₈ passivation; mean final depth ≈ 43.7 µm; scallops exaggerated (one drawn per 5 cycles), not to scale. Animation runs at about 17× real time.</span>' +
         '</p>' +
         '<p class="bc-sr" aria-live="polite"></p>' +
       '</div>';
