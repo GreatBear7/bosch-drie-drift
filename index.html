@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bosch DRIE drift study">
-<meta property="og:description" content="Etch depth falls 0.119 µm with every wafer in a run, and the edge drifts 1.65× faster than the centre. SYSEN 5300 Six Sigma project, Analyze phase.">
+<meta property="og:description" content="Etch depth falls 0.119 µm with every wafer in a run and the rim etches 6 µm deeper. Two simulated fixes and a control plan. SYSEN 5300 Six Sigma project.">
 <meta property="og:url" content="https://greatbear7.github.io/bosch-drie-drift/">
 <meta property="og:image" content="https://greatbear7.github.io/bosch-drie-drift/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -206,6 +206,64 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
   .cell:hover:not(.missing), .cell[aria-pressed="true"] { transform: none; }
   .sweeping::view-transition-new(root) { animation: fade .3s ease-out both; }
 }
+/* ---- Dec 4 additions: story sections ---- */
+a.stn { text-decoration: none; color: inherit; }
+a.stn:hover b { text-decoration: underline; }
+.big3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 0 0 1.6rem; padding: 0; list-style: none; }
+.big3 li { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; }
+.big3 b { display: block; font-size: var(--step-3); font-weight: 760; font-stretch: 80%; line-height: 1.05; }
+.big3 span { display: block; margin-top: .35rem; color: var(--ink-2); font-size: var(--step--1); }
+.big3 li.hl { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.big3 li.hl span { color: inherit; opacity: .8; }
+.road { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.road a { display: block; height: 100%; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--rail); border-radius: 6px; padding: .7rem .8rem; }
+.road a:hover { border-color: var(--ink); }
+.road b { display: block; font-size: var(--step-0); }
+.road span { font-size: var(--step--1); color: var(--ink-2); }
+.pmap { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.4rem; position: relative; }
+.pmap li { position: relative; background: var(--panel); border: 1.5px solid var(--ink); border-radius: 8px; padding: .8rem .85rem 1rem; display: flex; flex-direction: column; gap: .3rem; }
+.pmap li:not(:last-child)::after { content: ""; position: absolute; right: -1rem; top: 1.85rem; width: .55rem; height: .55rem; border-top: 2px solid var(--ink); border-right: 2px solid var(--ink); transform: rotate(45deg); }
+.pmap b { font-size: var(--step-0); line-height: 1.25; }
+.pmap .n { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--ink); color: var(--panel); font-size: .75rem; font-weight: 700; margin-right: .35rem; }
+.pmap span { font-size: var(--step--1); color: var(--ink-2); }
+.pmap em { font-style: normal; font-size: .75rem; font-weight: 650; border-radius: 3px; padding: .15rem .4rem; align-self: flex-start; }
+.pmap em.bad { background: color-mix(in srgb, var(--flag) 12%, transparent); color: var(--flag); }
+.pmap em.fix { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+.loopnote { margin: -1rem 0 1.6rem; font-size: var(--step--1); color: var(--ink-2); }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: .6rem; max-width: 72ch; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .7rem; align-items: baseline; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--rail); color: var(--rail-ink); font-weight: 750; font-size: var(--step--1); }
+.steps p { margin: 0; }
+.tbl { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font-size: var(--step--1); }
+.tbl th, .tbl td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { font-weight: 700; background: color-mix(in srgb, var(--rail) 22%, var(--panel)); }
+.tbl td.num, .tbl th.num { text-align: right; white-space: nowrap; }
+.tblwrap { overflow-x: auto; margin: 0 0 1.4rem; }
+.cols2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem 2rem; }
+.cols2 h3 { margin-top: 1.4rem; }
+.cols2 h3:first-child { margin-top: 0; }
+.cols2 ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; }
+.callout { background: color-mix(in srgb, var(--rail) 14%, var(--panel)); border: 1px solid color-mix(in srgb, var(--rail-edge) 45%, var(--line)); border-radius: 6px; padding: .8rem 1rem; margin: 0 0 1.4rem; max-width: 76ch; }
+.callout p { margin: 0; }
+#why h2 { font-size: clamp(2.3rem, 4.4vw, 3.5rem); letter-spacing: -.02em; margin-bottom: .8rem; }
+/* glossary terms */
+.g { border-bottom: 1.5px dotted var(--ink-2); cursor: help; position: relative; font-style: normal; }
+.g:focus { outline: none; border-bottom-color: var(--ink); }
+.g::after { content: attr(data-g); position: absolute; left: 0; top: calc(100% + .4rem); z-index: 20; width: max-content; max-width: 19rem; padding: .55rem .7rem; border-radius: 5px; background: var(--ink); color: var(--panel); font-size: var(--step--1); font-weight: 450; line-height: 1.4; white-space: normal; opacity: 0; pointer-events: none; transform: translateY(-3px); transition: opacity .15s, transform .15s; }
+.g::after { display: none; }
+.g:hover::after, .g:focus::after { display: block; opacity: 1; transform: none; }
+@media (max-width: 860px) { .g::after { position: fixed; left: 16px; right: 16px; top: auto; bottom: 4.5rem; width: auto; max-width: none; } }
+/* presenter pager */
+.pager { position: fixed; right: max(16px, 1.2rem); bottom: 1rem; z-index: 30; display: flex; align-items: center; gap: .4rem; background: var(--ink); color: var(--panel); border-radius: 999px; padding: .3rem .4rem; box-shadow: 0 4px 14px rgba(0,0,0,.18); font-size: var(--step--1); }
+.pager button { font: inherit; font-weight: 700; border: 0; background: transparent; color: inherit; width: 2.2rem; height: 2.2rem; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
+.pager button:hover { background: rgba(255,255,255,.15); }
+.pager button:disabled { opacity: .3; cursor: default; }
+.pager span { min-width: 3.4rem; text-align: center; }
+@media (max-width: 860px) {
+  .big3, .road, .cols2 { grid-template-columns: minmax(0, 1fr); }
+  .pmap { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .pmap li:not(:last-child)::after { right: auto; left: 1.2rem; top: auto; bottom: -.95rem; transform: rotate(135deg); }
+}
 </style>
 </head>
 <body data-light="safe">
@@ -213,39 +271,67 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
   <header>
     <div class="title">
       <h1>Bosch DRIE drift study</h1>
-      <p>SYSEN 5300 Six Sigma project · Saptarshi Das, Kaushik Chivukula, Simon Cespedes, Yurui Xu</p>
+      <p>SYSEN 5300 Six Sigma project · Kaushik Chivukula, Saptarshi Das, Simon Cespedes, Yurui Xu · Final presentation, Dec 4</p>
     </div>
     <button class="switch" id="light" role="switch" aria-checked="false" aria-label="Switch to technical view">
       <span class="track"><span class="knob"></span></span>
       <span class="lbl"><b class="p">Plain view</b><b class="t">Technical view</b><span class="p">Switch on white light for the numbers</span><span class="t">Switch to safelight for plain language</span></span>
     </button>
     <div class="line" aria-label="DMAIC progress">
-      <span class="done-track"></span>
-      <div class="stn done"><b>Define</b><span>Sep 28</span></div>
-      <div class="stn done"><b>Measure</b><span>Oct 12</span></div>
-      <div class="stn now"><b>Analyze</b><span>due Nov 2 · now</span></div>
-      <div class="stn next"><b>Improve</b><span>Nov 23</span></div>
-      <div class="stn next"><b>Control</b><span>Dec 7</span></div>
+      <span class="done-track" style="width:100%"></span>
+      <a class="stn done" href="#why"><b>Define</b><span>Why it matters</span></a>
+      <a class="stn done" href="#method"><b>Measure</b><span>How it's made</span></a>
+      <a class="stn done" href="#overview"><b>Analyze</b><span>What goes wrong</span></a>
+      <a class="stn done" href="#improve"><b>Improve</b><span>Two fixes</span></a>
+      <a class="stn done" href="#control"><b>Control</b><span>Keep it fixed</span></a>
     </div>
   </header>
 
   <nav aria-label="Sections">
     <ul>
-      <li><a href="#method">Background<small>How it was measured</small></a></li>
-      <li><a href="#overview">Overview<small>Findings so far</small></a></li>
-      <li><a href="#drift">Wafer-to-wafer drift<small>Fig. 1</small></a></li>
-      <li><a href="#wafer">Across the wafer<small>Figs. 2–3</small></a></li>
-      <li><a href="#edge">Edge vs centre<small>Fig. 5</small></a></li>
-      <li><a href="#spec">What if: spec limits<small>Improve preview</small></a></li>
+      <li><a href="#why">1 · Why it matters<small>The problem in one screen</small></a></li>
+      <li><a href="#method">2 · How it's made<small>Process and measurement</small></a></li>
+      <li><a href="#overview">3 · What goes wrong<small>Two problems</small></a></li>
+      <li><a href="#drift">4 · Each wafer shallower<small>The drift</small></a></li>
+      <li><a href="#wafer">5 · The rim<small>Deeper at the edge</small></a></li>
+      <li><a href="#edge">6 · Rim drifts faster<small>Edge vs centre</small></a></li>
+      <li><a href="#cost">7 · What it costs<small>Chips and dollars</small></a></li>
+      <li><a href="#improve">8 · Improve<small>Two fixes, simulated</small></a></li>
+      <li><a href="#control">9 · Control<small>Keep it fixed</small></a></li>
+      <li><a href="#wrap">10 · Conclusion<small>Limits and next steps</small></a></li>
       <li class="sep">Appendix</li>
-      <li><a href="#signals">Machine signals<small>Fig. 4, exploratory</small></a></li>
+      <li><a href="#data">Where the data came from<small>Source and codebook</small></a></li>
+      <li><a href="#stats">How we tested it<small>Statistics</small></a></li>
+      <li><a href="#spec">Spec explorer<small>Choose your own limits</small></a></li>
+      <li><a href="#signals">Machine signals<small>Exploratory</small></a></li>
     </ul>
   </nav>
 
   <main>
+    <section id="why" hidden>
+      <h2>Same recipe, different chips</h2>
+      <p class="lede p">Many tiny sensors, like the one in your phone that senses motion, are made by cutting deep, narrow trenches into a disc of silicon called a <i class="g" tabindex="0" data-g="A thin disc of pure silicon, here 20 cm across. Hundreds of chips are made on one wafer and then cut apart.">wafer</i>. A plasma machine cuts them about 44 µm deep, roughly half the width of a hair. If a trench comes out too shallow or too deep, the part behaves differently and the chip is thrown away. We used a public dataset from a research lab in Germany: 88 wafers, with the depth measured at 89 spots on each one.</p>
+      <p class="lede t">Bosch DRIE, public dataset (Sayyed et al., Fraunhofer ENAS / TU Chemnitz; Zenodo 17122442): 10 lots, 88 wafers × 89 sites. CTQ: Si etch depth. Spec and cost are modelling assumptions (±5 % of 43.7 µm; $2,600/wafer). Replay: per-site mean over lots at each wafer position.</p>
+      <div id="run-replay"></div>
+      <ul class="big3">
+        <li><b>1 µm</b><span>shallower by the 10th wafer of every run, with the same recipe</span></li>
+        <li><b>6 µm</b><span>deeper at the rim of every wafer than in the middle</span></li>
+        <li class="hl"><b>37 → 55</b><span>good chips out of 89 per wafer today, and with our two fixes (simulated). Saves about $23M per million good chips.</span></li>
+      </ul>
+      <h3>How we worked: Six Sigma in five steps</h3>
+      <ol class="road">
+        <li><a href="#why"><b>Define</b><span>Depth must be the same on every chip, every wafer.</span></a></li>
+        <li><a href="#method"><b>Measure</b><span>88 wafers × 89 spots = 7,832 depths.</span></a></li>
+        <li><a href="#overview"><b>Analyze</b><span>Two problems: drift and the rim.</span></a></li>
+        <li><a href="#improve"><b>Improve</b><span>Two fixes, tested on the data.</span></a></li>
+        <li><a href="#control"><b>Control</b><span>A chart that flags trouble early.</span></a></li>
+      </ol>
+      <p class="onward"><a href="#method">Next: how the chips are made →</a></p>
+    </section>
+
     <section id="overview" hidden>
-      <h2>What we have found so far</h2>
-      <p class="lede p">A plasma etcher cut into 88 test wafers, ten at a time. We measured how deep it went at 89 spots on each one. Two things vary: each wafer comes out a little shallower than the one before, and the edge of every wafer etches far deeper than the middle.</p>
+      <h2>What goes wrong: two problems</h2>
+      <p class="lede p">Two things vary, and both show up in every run. Each wafer comes out a little shallower than the one before it, and the rim of every wafer etches much deeper than the middle.</p>
       <p class="lede t">Public Bosch DRIE dataset (Zenodo 17122442): 10 lots, 88 wafers × 89 metrology sites, 5 Hz process logs. Response: Si etch depth. Results below are observational; process-signal models are exploratory.</p>
 
       <div class="ov">
@@ -263,8 +349,8 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
           <img class="thumb" src="figs/03_wafer_maps_nu.png" alt="" loading="lazy">
         </div>
         <div class="finding" data-fig="figs/05_change_vs_wafer1.png" data-cp="Each wafer compared with the first of its run. Blue means shallower; the rim turns blue first." data-ct="a, median Δ vs wafer 1 by position; b, regional Δ, mean ± 95% CI across lots." tabindex="0">
-          <div class="val">1.65×<small>faster drift at the edge</small></div>
-          <p><span class="chip conf">Confirmed</span><span class="p">The edge also loses depth fastest as the run goes on.</span><span class="t">Slope-based wafer 1 → 10 loss: 1.45 µm at r &gt; 90 mm vs 0.88 µm at r ≤ 60 mm. Direct same-lot comparison to wafer 1 gives 1.37 vs 0.74 µm at wafer 10.</span></p>
+          <div class="val">1.4×<small>faster drift at the edge</small></div>
+          <p><span class="chip conf">Confirmed</span><span class="p">The edge also loses depth fastest as the run goes on.</span><span class="t">Lot fixed-effects slopes: −0.147 µm/wafer for r &gt; 80 mm (95% CI −0.167 to −0.128) vs −0.103 for r ≤ 80 mm (−0.116 to −0.090); lot bootstrap ratio 1.43× (1.32–1.54). Outer ring r &gt; 90 vs r ≤ 60 mm: 1.65×.</span></p>
           <a class="go" href="#edge">See figure 5 →</a>
           <img class="thumb" src="figs/05_change_vs_wafer1.png" alt="" loading="lazy">
         </div>
@@ -287,51 +373,150 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
         <div class="readout" aria-live="polite" id="readout"></div>
       </div>
 
-      <h3>Open checks</h3>
-      <ul class="checks">
-        <li class="resolved"><span class="stamp res">Explained</span><p>Two unusually low single-site readings (lot 6 wafer 7, 28.65 µm; lot 3 wafer 2, 39.23 µm). Step height alone is off by 12–16 µm against neighbours; likely profilometer errors. Drift slope unchanged without them.</p></li>
-        <li><span class="stamp open">Open</span><p>Summarise process signals separately for the etch and passivation steps of each cycle.</p></li>
-        <li><span class="stamp open">Open</span><p>Repeat feature selection inside each held-out-lot fold before ranking process models.</p></li>
-        <li><span class="stamp open">Open</span><p>Team decision for Improve: which spec width and chip size to assume for the failure-count scenarios.</p></li>
-      </ul>
+      <p class="onward"><a href="#drift">Next: the drift, up close →</a></p>
     </section>
 
     <section id="drift" hidden>
-      <h2>Wafer-to-wafer drift</h2>
+      <h2>Each wafer comes out shallower</h2>
+      <p class="lede p">Same recipe, same machine, no cleaning in between, yet every wafer etches a little less deeply than the one before it. One likely reason: deposits slowly build up on the chamber walls and change the plasma.</p>
       <ul class="keys"><li><b>−0.119 µm</b><span>per wafer</span></li><li><b>≈ 1.07 µm</b><span>wafer 1 → 10</span></li><li><b>10 / 10</b><span>lots drift down</span></li></ul>
       <figure><img src="figs/01_drift.png" alt="Three panels: raw wafer-mean depths falling with wafer position, a single fitted regression line through lot-adjusted data, and per-lot slopes all below zero.">
         <figcaption><span class="p">Left: the raw measurements. Middle: once each run's starting depth is lined up, all 88 wafers fall along one line. Right: every run, fitted on its own, slopes downward.</span><span class="t">a, wafer means by position. b, OLS with lot fixed effects, slope −0.119 µm/wafer, 95% band. c, per-lot OLS slopes with 95% CI; shaded band is the t interval across lot slopes.</span></figcaption></figure>
       <figure class="t"><img src="figs/01b_drift_by_lot.png" alt="Ten small panels, one per lot, each with its own fitted line."><figcaption>Each lot with its own straight-line fit, drawn only over the wafers it has.</figcaption></figure>
+      <p class="onward"><a href="#wafer">Next: the rim →</a></p>
     </section>
 
     <section id="wafer" hidden>
-      <h2>Across the wafer</h2>
+      <h2>The rim etches deeper</h2>
+      <p class="lede p">Across one wafer, the middle is fairly even, but the outer few centimetres etch much deeper, up to about 50 µm. Most of the variation in this process is across a single wafer, not between wafers.</p>
       <ul class="keys"><li><b>41.2 µm</b><span>centre</span></li><li><b>49.8 µm</b><span>outer ring</span></li><li><b>8.26 %</b><span>non-uniformity</span></li></ul>
       <figure><img src="figs/03_wafer_maps_nu.png" alt="Wafer maps of mean etch depth and of drift, with non-uniformity by wafer position.">
         <figcaption><span class="p">Left: average depth across the wafer, deepest at the rim. Middle: how much depth is lost over a run, most at the rim. Right: unevenness across the wafer improves slightly over a run, and only because of the rim.</span><span class="t">a, mean depth; b, −9 × per-site within-lot slope; both interpolated between 89 measured sites. c, NU median and IQR by position: −0.030 pp/wafer whole wafer, +0.002 pp/wafer for r ≤ 90 mm.</span></figcaption></figure>
       <figure><img src="figs/02_radial_profile.png" alt="Etch depth against distance from wafer centre, flat to about 70 mm then rising steeply.">
         <figcaption><span class="p">Depth stays flat out to about 7 cm from the centre, then climbs steeply at the rim.</span><span class="t">a, all readings and site means ± 1 SD vs radius. b, wafers 1–2 vs 9–10 for the 8 lots that have both. c, observed start-to-end loss by radius.</span></figcaption></figure>
+      <p class="onward"><a href="#edge">Next: the rim drifts faster →</a></p>
     </section>
 
     <section id="edge" hidden>
-      <h2>Edge vs centre</h2>
+      <h2>The rim also drifts faster</h2>
+      <p class="lede p">Press play: each map compares a wafer with the first wafer of its run. The rim loses depth first and loses the most.</p>
       <ul class="keys"><li><b>−0.74 µm</b><span>centre by wafer 10</span></li><li><b>−1.37 µm</b><span>outer ring by wafer 10</span></li></ul>
       <div id="edge-slider"></div>
       <figure><img src="figs/05_change_vs_wafer1.png" alt="Nine wafer maps of change since wafer 1 turning progressively blue, and lines by wafer region.">
         <figcaption><span class="p">Each map compares a wafer with the first wafer of its run. Blue means shallower. The rim turns blue first and ends up bluest.</span><span class="t">a, median Δ vs wafer 1 of the same lot, by position; symmetric colour scale. b, regional Δ, mean ± 95% CI across lots. Wafer 1 is a single reference; lots 6–8 show a first-wafer effect.</span></figcaption></figure>
       <p class="note">The maps show an earlier and larger decline at the edge, followed by the centre. They do not show anything physically moving inward.</p>
+      <p class="onward"><a href="#cost">Next: what this costs →</a></p>
     </section>
 
     <section id="method">
-      <h2>Background: how it was measured</h2>
-      <p class="lede p">Before the findings, here is what was done. Silicon wafers were etched by a plasma machine, ten in a row, and the depth was measured at 89 spots on each wafer. Every number on this site is one of those depths.</p>
+      <h2>How the chips are made and measured</h2>
+      <p class="lede p">The machine fills a sealed chamber with a <i class="g" tabindex="0" data-g="A gas energised by radio waves until it reacts strongly. Here it eats away bare silicon.">plasma</i> that eats away bare silicon. Before each run the chamber is cleaned, then ten wafers are etched one after another. Every number on this site is a depth measured afterwards.</p>
+      <ol class="pmap" aria-label="Process map">
+        <li><b><span class="n">1</span>Clean the chamber</b><span>Plasma cleaning before each run of 10 wafers (<i class="g" tabindex="0" data-g="Cleaning and preparing the chamber walls before a run. The lab varied how many times and with what wafer inside.">conditioning</i>)</span></li>
+        <li><b><span class="n">2</span>Etch one wafer</b><span>100 repeats of “etch 4.5 s, protect the walls 1.5 s”, about 10 minutes</span><em class="bad">Problem: rim etches deeper</em><em class="fix">Fix A and Fix B act here</em></li>
+        <li><b><span class="n">3</span>Next wafer, no cleaning</b><span>Repeat step 2 for 10 wafers in a row</span><em class="bad">Problem: each one a bit shallower</em></li>
+        <li><b><span class="n">4</span>Measure</b><span>Depth at the same 89 spots on every wafer</span><em class="fix">Control chart here</em></li>
+        <li><b><span class="n">5</span>Sort the chips</b><span>Depth within the customer's range: good chip. Outside it: scrap</span></li>
+      </ol>
+      <p class="loopnote">Steps 2–3 repeat ten times per run. The data cover 10 runs, etched in summer 2024.</p>
       <p class="lede t">Bosch DRIE on 200 mm Si(100) test wafers (SPTS Rapier), lots of 10 wafers after a chamber conditioning step; Si etch depth from profilometer step height minus remaining SiO₂ at 89 masked sites per wafer.</p>
       <figure class="p"><img src="figs/00b_measurement_schematic_simple.png" alt="Illustrated four-step explanation: protected squares, plasma etching, measuring the step, ten discs in a row."></figure>
       <figure class="t"><img src="figs/00_measurement_schematic.png" alt="Technical schematic: wafer site map, mask before etch, Bosch cycle timing, cross-section with profilometer and interferometer measurements.">
         <figcaption>Si etch depth = profilometer step height − remaining SiO₂ (interferometer). 89 sites on a 19 mm grid; 100 Bosch cycles of 4.5 s SF₆ + 1.5 s C₄F₈.</figcaption></figure>
       <h3>One etch, step by step</h3>
       <div id="bosch-cycle"></div>
-      <p class="onward"><a href="#overview">Next: what we found →</a></p>
+      <p class="onward"><a href="#overview">Next: what goes wrong →</a></p>
+    </section>
+
+    <section id="cost" hidden>
+      <h2>What it costs</h2>
+      <p class="lede p">The dataset has no prices and no product spec, so we built a simple model and state every assumption.</p>
+      <p class="lede t">Yield model on metrology sites; spec and prices are assumptions. Uncertainty from a lot-level (cluster) bootstrap, B = 4,000.</p>
+      <ol class="steps">
+        <li><p><b>Each measured square stands in for one chip.</b> 89 squares means 89 possible chips per wafer.</p></li>
+        <li><p><b>A chip is good if its depth is within ±5 % of 43.7 µm</b> (41.5 to 45.9 µm). 43.7 µm is the average depth in the data. No real spec is published, so we chose a tight one and also show a loose one (±10 %).</p></li>
+        <li><p><b>Etching one wafer costs $2,600:</b> a $100 wafer plus $2,500 for the etch, from a published foundry price list (NHanced Semiconductors, 2026). These are service prices, not factory costs.</p></li>
+        <li><p><b>Good chips per wafer → wafers needed for one million good chips → cost.</b></p></li>
+      </ol>
+      <div id="cost-bars"></div>
+      <p class="note" style="margin:-.6rem 0 1.4rem">Today only 37 of 89 chips per wafer pass, so one million good chips takes 27,060 wafers, or $70.4M. With a loose spec (±10 %): 71 good chips, $36.5M.</p>
+      <div class="callout"><p><b>Why chips fail.</b> In the middle of the wafer, 55 % of chips fail because they are too <i>shallow</i>. At the rim, 65 % fail because they are too <i>deep</i>. The drift makes the middle worse; the rim needs its own fix.</p></div>
+      <p class="note"><b>How sure are we?</b> We repeated every cost calculation 4,000 times, each time drawing 10 runs at random from our 10 (some twice, some not at all). The spread of the answers is the “likely range” shown on the next page. It covers run-to-run variation, not uncertainty in prices.</p>
+      <p class="onward"><a href="#improve">Next: two fixes →</a></p>
+    </section>
+
+    <section id="improve" hidden>
+      <h2>Improve: two fixes, tested in simulation</h2>
+      <p class="lede p">We can't run the machine, so we applied each fix to the depths that were actually measured and counted the good chips again. Try them.</p>
+      <p class="lede t">Scenario analysis on measured site depths (not an experiment). Fix A: depth × (100 + n)/100 with n = round(0.272 × (wafer − 1)). Fix B: rim sites (r &gt; 80 mm) minus f × their mean excess over the centre mean.</p>
+      <div id="improve-sim"></div>
+      <h3>How the simulation works</h3>
+      <ol class="steps">
+        <li><p><b>Fix A, etch a little longer.</b> One etch cycle removes about 0.44 µm. The drift takes away 0.12 µm per wafer, about a quarter of a cycle. In whole cycles: add one cycle from wafer 3 and a second from wafer 7. We scale each chip's measured depth by (100 + extra cycles) / 100. This is a recipe change only: no new hardware, 6–12 seconds more etching on later wafers.</p></li>
+        <li><p><b>Fix B, even out the rim.</b> Chips more than 8 cm from the centre etch on average 6.2 µm deeper than the middle. We take away 25, 50 or 75 % of that extra depth. That is the target a hardware change (for example to the ring around the wafer, or the gas flow at the edge) would have to meet, and it must be tested on the machine.</p></li>
+        <li><p><b>Everything else stays as measured</b>, including the random scatter from chip to chip and from run to run.</p></li>
+      </ol>
+      <h3>Does the answer depend on the spec?</h3>
+      <p class="note" style="margin-bottom:.8rem">Yes, so we checked. Savings per million good chips at ±5 % for different targets. <b>Fix B saves money for every target we tried.</b> Fix A pays off only when the target sits above the middle of the wafer. Its benefit regardless of target is consistency: wafers within a run vary 40 % less (0.38 → 0.23 µm).</p>
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr><th>Target depth</th><th class="num">Good chips today</th><th class="num">Fix A</th><th class="num">Fix B (50 %)</th><th class="num">Both</th></tr></thead>
+        <tbody><tr><td>41.5 µm</td><td class="num">59 of 89</td><td class="num">−$2.0M</td><td class="num">+$3.9M</td><td class="num">+$1.9M</td></tr><tr><td>42.0 µm</td><td class="num">61 of 89</td><td class="num">−$1.0M</td><td class="num">+$3.7M</td><td class="num">+$3.0M</td></tr><tr><td>42.5 µm</td><td class="num">58 of 89</td><td class="num">+$3.3M</td><td class="num">+$4.4M</td><td class="num">+$6.4M</td></tr><tr><td>43.0 µm</td><td class="num">50 of 89</td><td class="num">+$7.1M</td><td class="num">+$7.2M</td><td class="num">+$10.9M</td></tr><tr><td>43.7 µm (used here)</td><td class="num">37 of 89</td><td class="num">+$14.0M</td><td class="num">+$17.2M</td><td class="num">+$22.9M</td></tr></tbody></table></div>
+      <p class="onward"><a href="#control">Next: keeping it fixed →</a></p>
+    </section>
+
+    <section id="control" hidden>
+      <h2>Control: keep it fixed</h2>
+      <p class="lede p">A fix only helps if someone notices when it stops working. A <i class="g" tabindex="0" data-g="A running plot of a measurement with a band of normal variation. A point outside the band signals that something changed.">control chart</i> does that: it plots every wafer and draws the band that normal variation stays inside.</p>
+      <p class="lede t">Individuals chart, Phase I limits from the 88 wafers with Fix A applied: centre 44.15 µm, σ = MR̄/1.128 = 0.22 µm (moving ranges within runs only), limits ± 3σ. To be re-estimated on production data.</p>
+      <div id="control-chart"></div>
+      <p class="note" style="margin-top:.8rem">Switch between the two views. <b>Today</b>, the drift pushes wafers below the band within every run but one, so the chart would stop the line. <b>With Fix A</b>, all 88 wafers stay inside, so an alarm would mean something new went wrong.</p>
+      <h3>Control plan</h3>
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr><th>What we watch</th><th>How often</th><th>Normal range</th><th>If it goes outside</th></tr></thead>
+        <tbody>
+          <tr><td><b>Wafer average depth</b></td><td>Every wafer</td><td>43.49–44.81 µm</td><td>Stop. Re-measure; if confirmed, check the cycle schedule and clean the chamber.</td></tr>
+          <tr><td><b>Jump from one wafer to the next</b></td><td>Every wafer</td><td>Up to 0.81 µm</td><td>Re-measure first: two odd readings in our data were measuring errors, not the process.</td></tr>
+          <tr><td><b>First wafer after cleaning</b></td><td>Every run</td><td>Inside the depth band</td><td>Repeat the cleaning before etching the rest of the run.</td></tr>
+          <tr><td><b>Rim minus middle depth</b></td><td>Every run</td><td>About 6.2 µm</td><td>Inspect the edge hardware. In our data this gap grew by 0.03 µm per run.</td></tr>
+          <tr><td><b>Machine sensors</b> (RF voltage)</td><td>Live</td><td>Early warning only</td><td>Look closer. They follow the drift, but predict it no better than counting wafers.</td></tr>
+        </tbody></table></div>
+      <p class="onward"><a href="#wrap">Next: conclusion →</a></p>
+    </section>
+
+    <section id="wrap" hidden>
+      <h2>What we conclude</h2>
+      <div class="cols2">
+        <div>
+          <h3>Findings</h3>
+          <ul>
+            <li>Every wafer etches about 0.12 µm shallower than the one before, in all 10 runs, whatever the chamber cleaning.</li>
+            <li>The rim etches about 6 µm deeper than the middle and drifts 1.4× faster.</li>
+            <li>With a tight spec, only 37 of 89 chips per wafer pass.</li>
+          </ul>
+          <h3>Recommendations</h3>
+          <ul>
+            <li><b>Now:</b> add one etch cycle from wafer 3 and another from wafer 7 (Fix A). No new hardware, only 6–12 seconds more on later wafers. Simulated saving about $14M per million good chips at our assumed spec.</li>
+            <li><b>Next:</b> test a rim hardware change (Fix B). Halving the extra rim depth plus Fix A: 55 good chips, about $23M saved ($20–26M).</li>
+            <li><b>Always:</b> run the control chart and the control plan.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Limitations</h3>
+          <ul>
+            <li>Test wafers, not a product: the 89 squares stand in for chips, and the target and spec are our assumptions.</li>
+            <li>Prices are a service price list, not a factory's costs.</li>
+            <li>One machine, 10 runs, summer 2024. Run order is mixed up with the cleaning type, so we cannot fully separate the two.</li>
+            <li>The fixes are simulations. They assume depth grows in step with the number of cycles and that nothing else changes.</li>
+          </ul>
+          <h3>Next steps</h3>
+          <ul>
+            <li>Run one batch with the Fix A schedule and measure it.</li>
+            <li>Get the real product spec and recompute the savings.</li>
+            <li>Design a small experiment on the edge hardware.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="onward" style="font-size:var(--step-2)">Thank you. Questions?</p>
     </section>
 
     <section id="spec" hidden>
@@ -348,7 +533,45 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
         <figcaption>Within-lot associations (lot means removed). Titles give the correlation before and after removing wafer number.</figcaption></figure>
     </section>
 
-    <footer>Data: Sayyed et al., Bosch plasma-etching dataset, Zenodo 17122442. Analysis: Bosch_DRIE_analysis.ipynb. Mockup, Oct 29 2026.</footer>
+    <section id="data" hidden>
+      <h2>Where the data came from</h2>
+      <div class="callout"><p><b>Who, where, when.</b> Sayyed et al., Fraunhofer Institute for Electronic Nano Systems (ENAS) and Chemnitz University of Technology, Germany. Etched on an SPTS Rapier machine at the Center for Microtechnologies, Chemnitz, between 2 July and 22 August 2024. All 89 spots were measured in February 2025. Published openly with a DOI (Zenodo 17122442).</p></div>
+      <div class="cols2">
+        <div><h3>Why we trust it</h3><ul>
+          <li>A planned experiment: the same recipe on every wafer, with only the chamber cleaning varied.</li>
+          <li>The same 89 spots measured on every wafer, with two instruments: a stylus profiler for step height, and an optical tool for the remaining mask.</li>
+          <li>We checked it ourselves: 157 of 7,832 mask readings were filled in by the authors from neighbouring spots, and two single readings look like measuring errors. Our results do not change without them.</li>
+        </ul></div>
+        <div><h3>What we did differently</h3><ul>
+          <li>The authors published the data for modelling and reported no clear effect of the chamber cleaning.</li>
+          <li>They did not measure the drift across a run, the rim, or the cost.</li>
+          <li>We measured all three and turned them into two fixes and a control plan.</li>
+        </ul></div>
+      </div>
+      <h3>The ten runs</h3>
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr><th>Run</th><th>Date etched</th><th>Chamber cleaning before the run</th><th class="num">Wafers with data</th></tr></thead>
+        <tbody><tr><td>1</td><td>2 July 2024</td><td>3C</td><td class="num">9</td></tr><tr><td>2</td><td>5 July 2024</td><td>1C</td><td class="num">10</td></tr><tr><td>3</td><td>9 July 2024</td><td>9C</td><td class="num">10</td></tr><tr><td>4</td><td>11 July 2024</td><td>3C - Si</td><td class="num">10</td></tr><tr><td>5</td><td>19 July 2024</td><td>1C - Si</td><td class="num">10</td></tr><tr><td>6</td><td>1 August 2024</td><td>9C - Si</td><td class="num">10</td></tr><tr><td>7</td><td>5 August 2024</td><td>3C - SiO₂</td><td class="num">6</td></tr><tr><td>8</td><td>7 August 2024</td><td>3C - SiO₂</td><td class="num">10</td></tr><tr><td>9</td><td>21 August 2024</td><td>3C</td><td class="num">9</td></tr><tr><td>10</td><td>22 August 2024</td><td>3C - SiO₂</td><td class="num">4</td></tr></tbody></table></div>
+      <p class="note">Cleaning code: 1C / 3C / 9C = cleaned 1, 3 or 9 times; “– Si” or “– SiO₂” = with a silicon or oxide-coated wafer in the chamber, otherwise on the bare holder.</p>
+      <h3>Codebook: the measured variables</h3>
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr><th>Variable</th><th>Meaning</th><th>Unit</th><th class="num">Mean</th><th class="num">SD</th><th class="num">Min</th><th class="num">Max</th></tr></thead>
+        <tbody><tr><td><b>Si etch depth</b></td><td>Depth cut into the silicon (step height minus mask left). The quality measure.</td><td>µm</td><td class="num">43.668</td><td class="num">3.610</td><td class="num">28.653</td><td class="num">52.781</td></tr><tr><td><b>Step height</b></td><td>Height of the step from etched floor to top of the mask</td><td>µm</td><td class="num">44.012</td><td class="num">3.616</td><td class="num">28.946</td><td class="num">53.207</td></tr><tr><td><b>Mask before</b></td><td>Protective oxide mask thickness before etching</td><td>µm</td><td class="num">1.002</td><td class="num">0.003</td><td class="num">0.992</td><td class="num">1.024</td></tr><tr><td><b>Mask after</b></td><td>Mask thickness left after etching</td><td>µm</td><td class="num">0.344</td><td class="num">0.076</td><td class="num">0.169</td><td class="num">0.570</td></tr><tr><td><b>Mask lost</b></td><td>Mask removed during the etch</td><td>µm</td><td class="num">0.658</td><td class="num">0.077</td><td class="num">0.425</td><td class="num">0.838</td></tr></tbody></table></div>
+      <p class="note">7,832 rows = 88 wafers × 89 spots. Also used: run and wafer number, spot position (x, y), and 5-per-second machine sensor logs.</p>
+    </section>
+
+    <section id="stats" hidden>
+      <h2>How we tested it</h2>
+      <ol class="steps">
+        <li><p><b>Drift: regression with a separate starting level for each run.</b> Depth = run's own starting level + slope × wafer number. Slope −0.119 µm per wafer (95 % CI −0.134 to −0.104). All 10 runs, fitted separately, slope downward.</p></li>
+        <li><p><b>Rim vs middle: the same regression, by region.</b> Rim −0.147 µm per wafer (−0.167 to −0.128), middle −0.103 (−0.116 to −0.090). The intervals do not overlap: the rim drifts about 1.4× faster.</p></li>
+        <li><p><b>Paired comparisons as a check.</b> Rim and middle are measured on the same wafers, so we compare them within each run: the rim is 6.19 µm deeper (6.11–6.27, n = 10 runs). The last three wafers are 0.84 µm shallower than the first three (0.63–1.05, n = 8 runs). Both agree with the regression.</p></li>
+        <li><p><b>Uncertainty by resampling whole runs.</b> Wafers in the same run are not independent, so the bootstrap draws whole runs. Grouping neighbouring runs or removing a trend over run order gives the same ranges.</p></li>
+        <li><p><b>Does run order matter?</b> The drift rate does not change with run order (p ≈ 0.26). The rim-minus-middle gap grows slowly from run to run (+0.03 µm per run, p = 0.002), so it is on the control plan.</p></li>
+      </ol>
+    </section>
+
+    <footer>Data: Sayyed et al., Bosch plasma-etching dataset, Fraunhofer ENAS / TU Chemnitz, Zenodo 17122442. Analysis: Bosch_DRIE_analysis.ipynb, improve_control/. Final presentation, Dec 4 2026. Improve and Control results are simulations on the measured data.</footer>
   </main>
 </div>
 
@@ -447,9 +670,10 @@ sw.addEventListener('click', () => {
 try { if (localStorage.getItem('drie-light') === 'white') setLight(true); } catch (e) {}
 
 /* sections */
-const ids = ['overview', 'drift', 'wafer', 'edge', 'method', 'spec', 'signals'];
+const story = ['why', 'method', 'overview', 'drift', 'wafer', 'edge', 'cost', 'improve', 'control', 'wrap'];
+const ids = story.concat(['data', 'stats', 'spec', 'signals']);
 function route() {
-  const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'method';
+  const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'why';
   ids.forEach(s => document.getElementById(s).hidden = s !== id);
   const sec = document.getElementById(id);
   if (!reduce) {
@@ -459,11 +683,35 @@ function route() {
   document.querySelectorAll('nav a').forEach(a => {
     if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
+  document.dispatchEvent(new CustomEvent('drie:section', { detail: id }));
+  if (id === 'method' && !reduce) sec.querySelectorAll('.pmap li').forEach((li, j) => li.animate(
+    [{ opacity: 0, transform: 'translateY(10px)', boxShadow: '0 0 0 0 rgba(242,176,30,0)' }, { opacity: 1, transform: 'none', boxShadow: '0 0 0 4px rgba(242,176,30,.55)', offset: .6 }, { opacity: 1, transform: 'none', boxShadow: '0 0 0 0 rgba(242,176,30,0)' }],
+    { duration: 900, delay: 150 + j * 140, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+  const k = story.indexOf(id);
+  pgPrev.disabled = k === 0; pgNext.disabled = k === story.length - 1;
+  pgNum.textContent = k < 0 ? 'Appendix' : (k + 1) + ' / ' + story.length;
 }
+/* presenter pager: buttons + arrow keys / PageUp / PageDown walk the story */
+const pager = document.createElement('div'); pager.className = 'pager'; pager.setAttribute('aria-label', 'Presentation navigation');
+const chev = d => '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+pager.innerHTML = '<button type="button" aria-label="Previous section">' + chev('M10 3 5 8l5 5') + '</button><span aria-live="polite"></span><button type="button" aria-label="Next section">' + chev('M6 3l5 5-5 5') + '</button>';
+document.body.appendChild(pager);
+const [pgPrev, pgNext] = pager.querySelectorAll('button'), pgNum = pager.querySelector('span');
+function step(d) {
+  const cur = location.hash.slice(1) || 'why', k = story.indexOf(cur);
+  const n = k < 0 ? (d > 0 ? 0 : story.length - 1) : Math.min(story.length - 1, Math.max(0, k + d));
+  if (story[n] !== cur) location.hash = story[n];
+}
+pgPrev.addEventListener('click', () => step(-1)); pgNext.addEventListener('click', () => step(1));
+addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || (e.target.closest && e.target.closest('input, textarea, select, [role="slider"]'))) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); step(1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); step(-1); }
+});
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 route();
-addEventListener('load', () => scrollTo(0, 0));
+addEventListener('load', () => { scrollTo(0, 0); const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'why'; document.dispatchEvent(new CustomEvent('drie:section', { detail: id })); });
 </script>
 <script>
 /* Map: median over lots of (depth at site − same site on wafer 1 of the same lot), µm, by wafer position.
@@ -2022,6 +2270,466 @@ window.DRIE_SITES = {"sites":[[-19.0,95.0],[0.0,95.0],[19.0,95.0],[-57.0,76.0],[
 
   render();
   sizeChart();
+})();
+
+</script>
+<script>
+/* Generated by improve_control/build_site_data.py — do not edit by hand. */
+window.DRIE_IC = {"extraByPos": [0, 0, 1, 1, 1, 1, 2, 2, 2, 2], "cyclesPerWafer": 0.272, "umPerCycle": 0.437, "rimExcess": [6.346, 6.69, 6.593, 7.325, 1.706, 0.0, 0.0, 0.0, 1.54, 6.925, 7.765, 0.781, 0.0, 0.0, 0.0, 0.0, 0.0, 0.55, 7.327, 2.459, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.124, 7.907, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 8.554, 8.664, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 8.178, 8.63, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 9.021, 3.442, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.319, 9.506, 2.712, 0.0, 0.0, 0.0, 0.0, 0.0, 2.495, 9.158, 9.799, 4.328, 0.0, 0.0, 0.0, 4.156, 9.543, 10.042, 9.936, 10.135], "rimMeanExcess": 6.18, "centreMean": 41.45, "grid": {"5-0-0": {"inspec": 0.4152, "chips": 37.0, "wafers": 27060, "cost": 70.36, "saving": 0.0, "lo": 0.0, "hi": 0.0}, "5-0-25": {"inspec": 0.4317, "chips": 38.4, "wafers": 26028, "cost": 67.67, "saving": 2.68, "lo": 1.91, "hi": 3.44}, "5-0-50": {"inspec": 0.5499, "chips": 48.9, "wafers": 20432, "cost": 53.12, "saving": 17.23, "lo": 15.22, "hi": 19.23}, "5-0-75": {"inspec": 0.6292, "chips": 56.0, "wafers": 17857, "cost": 46.43, "saving": 23.93, "lo": 22.73, "hi": 25.15}, "5-1-0": {"inspec": 0.5188, "chips": 46.2, "wafers": 21659, "cost": 56.31, "saving": 14.04, "lo": 11.89, "hi": 15.93}, "5-1-25": {"inspec": 0.5398, "chips": 48.0, "wafers": 20814, "cost": 54.12, "saving": 16.24, "lo": 14.12, "hi": 18.09}, "5-1-50": {"inspec": 0.6158, "chips": 54.8, "wafers": 18246, "cost": 47.44, "saving": 22.92, "lo": 20.02, "hi": 25.55}, "5-1-75": {"inspec": 0.7642, "chips": 68.0, "wafers": 14703, "cost": 38.23, "saving": 32.13, "lo": 29.76, "hi": 34.38}, "10-0-0": {"inspec": 0.8012, "chips": 71.3, "wafers": 14024, "cost": 36.46, "saving": 0.0, "lo": 0.0, "hi": 0.0}, "10-0-25": {"inspec": 0.905, "chips": 80.5, "wafers": 12415, "cost": 32.28, "saving": 4.18, "lo": 4.09, "hi": 4.29}, "10-0-50": {"inspec": 0.9992, "chips": 88.9, "wafers": 11245, "cost": 29.24, "saving": 7.23, "lo": 6.99, "hi": 7.47}, "10-0-75": {"inspec": 0.9992, "chips": 88.9, "wafers": 11245, "cost": 29.24, "saving": 7.23, "lo": 6.99, "hi": 7.47}, "10-1-0": {"inspec": 0.7803, "chips": 69.4, "wafers": 14400, "cost": 37.44, "saving": -0.98, "lo": -1.13, "hi": -0.8}, "10-1-25": {"inspec": 0.867, "chips": 77.2, "wafers": 12960, "cost": 33.7, "saving": 2.77, "lo": 2.65, "hi": 2.89}, "10-1-50": {"inspec": 0.9997, "chips": 89.0, "wafers": 11239, "cost": 29.22, "saving": 7.24, "lo": 7.0, "hi": 7.49}, "10-1-75": {"inspec": 0.9997, "chips": 89.0, "wafers": 11239, "cost": 29.22, "saving": 7.24, "lo": 7.0, "hi": 7.49}}, "sens": [{"target": 41.5, "5": {"base": 66.6, "A": -2.0, "B": 3.9, "AB": 1.9}, "10": {"base": 76.2, "A": -0.7, "B": 5.2, "AB": 3.1}}, {"target": 42.0, "5": {"base": 68.3, "A": -1.0, "B": 3.7, "AB": 3.0}, "10": {"base": 77.2, "A": -0.4, "B": 6.8, "AB": 4.7}}, {"target": 42.5, "5": {"base": 64.7, "A": 3.3, "B": 4.4, "AB": 6.4}, "10": {"base": 77.5, "A": -0.0, "B": 7.8, "AB": 6.6}}, {"target": 43.0, "5": {"base": 56.3, "A": 7.1, "B": 7.2, "AB": 10.9}, "10": {"base": 78.0, "A": -0.2, "B": 8.1, "AB": 7.9}}, {"target": 43.7, "5": {"base": 41.5, "A": 14.0, "B": 17.2, "AB": 22.9}, "10": {"base": 80.1, "A": -1.0, "B": 7.2, "AB": 7.2}}], "control": {"limits": {"raw": {"cl": 43.668115934627174, "lcl": 43.09305287413201, "ucl": 44.243178995122335, "sigma": 0.1916876868317212, "mrbar": 0.2162237107461815, "ucl_mr": 0.7064028630077749, "n_out": 14}, "comp": {"cl": 44.15206269152196, "lcl": 43.492334721319004, "ucl": 44.81179066172492, "sigma": 0.21990932340098515, "mrbar": 0.24805771679631122, "ucl_mr": 0.8104045607735487, "n_out": 0}, "gap": {"cl": 6.176753438995215, "lcl": 5.92871101306968, "ucl": 6.42479586492075, "sigma": 0.08268080864184492, "mrbar": 0.09326395214800105, "ucl_mr": 0.30469333166751944, "n_out": 18}}, "wafers": [{"lot": 1, "pos": 1, "raw": 44.289, "comp": 44.289, "gap": 6.339}, {"lot": 1, "pos": 2, "raw": 44.039, "comp": 44.039, "gap": 6.261}, {"lot": 1, "pos": 3, "raw": 44.15, "comp": 44.591, "gap": 6.195}, {"lot": 1, "pos": 4, "raw": 43.905, "comp": 44.344, "gap": 6.103}, {"lot": 1, "pos": 5, "raw": 43.427, "comp": 43.861, "gap": 6.011}, {"lot": 1, "pos": 6, "raw": 43.584, "comp": 44.02, "gap": 6.002}, {"lot": 1, "pos": 8, "raw": 43.097, "comp": 43.959, "gap": 5.944}, {"lot": 1, "pos": 9, "raw": 43.34, "comp": 44.207, "gap": 5.958}, {"lot": 1, "pos": 10, "raw": 43.284, "comp": 44.15, "gap": 5.94}, {"lot": 2, "pos": 1, "raw": 44.209, "comp": 44.209, "gap": 6.529}, {"lot": 2, "pos": 2, "raw": 44.208, "comp": 44.208, "gap": 6.297}, {"lot": 2, "pos": 3, "raw": 43.952, "comp": 44.391, "gap": 6.075}, {"lot": 2, "pos": 4, "raw": 43.427, "comp": 43.861, "gap": 5.925}, {"lot": 2, "pos": 5, "raw": 43.546, "comp": 43.981, "gap": 5.917}, {"lot": 2, "pos": 6, "raw": 43.416, "comp": 43.85, "gap": 5.89}, {"lot": 2, "pos": 7, "raw": 43.298, "comp": 44.164, "gap": 5.893}, {"lot": 2, "pos": 8, "raw": 42.961, "comp": 43.82, "gap": 5.838}, {"lot": 2, "pos": 9, "raw": 43.188, "comp": 44.052, "gap": 5.872}, {"lot": 2, "pos": 10, "raw": 43.104, "comp": 43.966, "gap": 5.829}, {"lot": 3, "pos": 1, "raw": 44.184, "comp": 44.184, "gap": 6.332}, {"lot": 3, "pos": 2, "raw": 43.906, "comp": 43.906, "gap": 5.945}, {"lot": 3, "pos": 3, "raw": 44.266, "comp": 44.709, "gap": 6.42}, {"lot": 3, "pos": 4, "raw": 44.08, "comp": 44.52, "gap": 6.351}, {"lot": 3, "pos": 5, "raw": 43.977, "comp": 44.417, "gap": 6.227}, {"lot": 3, "pos": 6, "raw": 43.706, "comp": 44.144, "gap": 6.219}, {"lot": 3, "pos": 7, "raw": 43.585, "comp": 44.457, "gap": 6.18}, {"lot": 3, "pos": 8, "raw": 43.504, "comp": 44.374, "gap": 6.151}, {"lot": 3, "pos": 9, "raw": 43.428, "comp": 44.297, "gap": 6.113}, {"lot": 3, "pos": 10, "raw": 42.983, "comp": 43.843, "gap": 6.068}, {"lot": 4, "pos": 1, "raw": 44.306, "comp": 44.306, "gap": 6.518}, {"lot": 4, "pos": 2, "raw": 44.365, "comp": 44.365, "gap": 6.449}, {"lot": 4, "pos": 3, "raw": 44.325, "comp": 44.768, "gap": 6.323}, {"lot": 4, "pos": 4, "raw": 43.999, "comp": 44.439, "gap": 6.278}, {"lot": 4, "pos": 5, "raw": 43.93, "comp": 44.369, "gap": 6.168}, {"lot": 4, "pos": 6, "raw": 43.644, "comp": 44.08, "gap": 6.172}, {"lot": 4, "pos": 7, "raw": 43.214, "comp": 44.078, "gap": 6.079}, {"lot": 4, "pos": 8, "raw": 43.136, "comp": 43.999, "gap": 6.073}, {"lot": 4, "pos": 9, "raw": 42.943, "comp": 43.802, "gap": 6.063}, {"lot": 4, "pos": 10, "raw": 43.424, "comp": 44.292, "gap": 6.027}, {"lot": 5, "pos": 1, "raw": 44.314, "comp": 44.314, "gap": 6.524}, {"lot": 5, "pos": 2, "raw": 43.712, "comp": 43.712, "gap": 6.323}, {"lot": 5, "pos": 3, "raw": 43.858, "comp": 44.297, "gap": 6.181}, {"lot": 5, "pos": 4, "raw": 43.355, "comp": 43.788, "gap": 6.023}, {"lot": 5, "pos": 5, "raw": 43.501, "comp": 43.936, "gap": 6.042}, {"lot": 5, "pos": 6, "raw": 43.372, "comp": 43.805, "gap": 6.015}, {"lot": 5, "pos": 7, "raw": 43.267, "comp": 44.133, "gap": 5.998}, {"lot": 5, "pos": 8, "raw": 43.172, "comp": 44.036, "gap": 6.003}, {"lot": 5, "pos": 9, "raw": 43.234, "comp": 44.098, "gap": 5.938}, {"lot": 5, "pos": 10, "raw": 43.025, "comp": 43.885, "gap": 5.943}, {"lot": 6, "pos": 1, "raw": 43.752, "comp": 43.752, "gap": 6.299}, {"lot": 6, "pos": 2, "raw": 44.195, "comp": 44.195, "gap": 6.399}, {"lot": 6, "pos": 3, "raw": 44.067, "comp": 44.508, "gap": 6.326}, {"lot": 6, "pos": 4, "raw": 43.895, "comp": 44.334, "gap": 6.289}, {"lot": 6, "pos": 5, "raw": 43.691, "comp": 44.128, "gap": 6.214}, {"lot": 6, "pos": 6, "raw": 43.231, "comp": 43.664, "gap": 6.136}, {"lot": 6, "pos": 7, "raw": 42.977, "comp": 43.837, "gap": 5.604}, {"lot": 6, "pos": 8, "raw": 43.329, "comp": 44.196, "gap": 6.087}, {"lot": 6, "pos": 9, "raw": 43.234, "comp": 44.099, "gap": 6.058}, {"lot": 6, "pos": 10, "raw": 43.203, "comp": 44.068, "gap": 6.048}, {"lot": 7, "pos": 1, "raw": 43.831, "comp": 43.831, "gap": 6.374}, {"lot": 7, "pos": 2, "raw": 44.111, "comp": 44.111, "gap": 6.392}, {"lot": 7, "pos": 3, "raw": 43.689, "comp": 44.126, "gap": 6.247}, {"lot": 7, "pos": 4, "raw": 43.761, "comp": 44.199, "gap": 6.202}, {"lot": 7, "pos": 5, "raw": 43.552, "comp": 43.988, "gap": 6.099}, {"lot": 7, "pos": 6, "raw": 43.371, "comp": 43.805, "gap": 6.069}, {"lot": 8, "pos": 1, "raw": 43.744, "comp": 43.744, "gap": 6.367}, {"lot": 8, "pos": 2, "raw": 43.896, "comp": 43.896, "gap": 6.34}, {"lot": 8, "pos": 3, "raw": 43.715, "comp": 44.153, "gap": 6.234}, {"lot": 8, "pos": 4, "raw": 43.833, "comp": 44.271, "gap": 6.205}, {"lot": 8, "pos": 5, "raw": 43.646, "comp": 44.083, "gap": 6.156}, {"lot": 8, "pos": 6, "raw": 43.507, "comp": 43.942, "gap": 6.134}, {"lot": 8, "pos": 7, "raw": 43.406, "comp": 44.274, "gap": 6.112}, {"lot": 8, "pos": 8, "raw": 43.699, "comp": 44.573, "gap": 6.505}, {"lot": 8, "pos": 9, "raw": 43.474, "comp": 44.343, "gap": 6.443}, {"lot": 8, "pos": 10, "raw": 43.218, "comp": 44.082, "gap": 6.085}, {"lot": 9, "pos": 1, "raw": 44.292, "comp": 44.292, "gap": 6.582}, {"lot": 9, "pos": 2, "raw": 44.376, "comp": 44.376, "gap": 6.561}, {"lot": 9, "pos": 3, "raw": 44.199, "comp": 44.641, "gap": 6.432}, {"lot": 9, "pos": 4, "raw": 43.979, "comp": 44.419, "gap": 6.342}, {"lot": 9, "pos": 5, "raw": 43.782, "comp": 44.22, "gap": 6.266}, {"lot": 9, "pos": 6, "raw": 43.352, "comp": 43.785, "gap": 6.171}, {"lot": 9, "pos": 7, "raw": 43.515, "comp": 44.385, "gap": 6.173}, {"lot": 9, "pos": 8, "raw": 43.431, "comp": 44.3, "gap": 6.15}, {"lot": 9, "pos": 10, "raw": 43.34, "comp": 44.207, "gap": 6.102}, {"lot": 10, "pos": 1, "raw": 44.337, "comp": 44.337, "gap": 6.512}, {"lot": 10, "pos": 2, "raw": 44.01, "comp": 44.01, "gap": 6.399}, {"lot": 10, "pos": 3, "raw": 44.153, "comp": 44.595, "gap": 6.372}, {"lot": 10, "pos": 4, "raw": 43.862, "comp": 44.301, "gap": 6.1}], "extra_by_pos": [0, 0, 1, 1, 1, 1, 2, 2, 2, 2]}};
+
+</script>
+<script>
+/* Improve simulator: two fixes applied to the measured depths, shown on one wafer and as cost per 1 M good chips.
+   Reads window.DRIE_SITES (wafer-data.js) for the map and window.DRIE_IC (ic-data.js, from improve_control/build_site_data.py)
+   for the whole-dataset numbers and their lot-bootstrap ranges. Renders into #improve-sim. Plain IIFE, works from file://. */
+(function () {
+  'use strict';
+  var root = document.getElementById('improve-sim'), D = window.DRIE_SITES, IC = window.DRIE_IC;
+  if (!root || !D || !IC) return;
+
+  var T = 43.7, sites = D.sites, NS = sites.length;
+  var state = { a: 0, rim: 0, tol: 5, pos: 1 };
+
+  /* average over lots of each site's depth, by wafer position (1–10) */
+  var byPos = [];
+  for (var p = 1; p <= 10; p++) {
+    var sum = new Array(NS).fill(0), n = 0;
+    Object.keys(D.wafers).forEach(function (k) {
+      if (+k.split('-')[1] !== p) return;
+      D.wafers[k].forEach(function (v, i) { sum[i] += v; }); n++;
+    });
+    byPos.push(sum.map(function (s) { return s / n; }));
+  }
+
+  var st = document.createElement('style');
+  st.textContent = [
+    '.im{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.4rem 2rem;align-items:start}',
+    '.im-ctl{display:grid;gap:1rem;margin-bottom:1.2rem}',
+    '.im-fix{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.8rem .95rem}',
+    '.im-fix h4{margin:0 0 .2rem;font-size:var(--step-0);font-weight:700}',
+    '.im-fix p{margin:0 0 .6rem;font-size:var(--step--1);color:var(--ink-2);max-width:52ch}',
+    '.seg{display:inline-flex;border:1px solid var(--ink);border-radius:5px;overflow:hidden;flex-wrap:wrap}',
+    '.seg button{font:inherit;font-size:var(--step--1);font-weight:600;border:0;background:var(--panel);color:var(--ink);padding:.4rem .8rem;cursor:pointer;min-height:2.2rem}',
+    '.seg button+button{border-left:1px solid var(--ink)}',
+    '.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}',
+    '.im-map{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.9rem}',
+    '.im-map svg{display:block;width:100%;max-width:21rem;margin:0 auto}',
+    '.im-pos{display:flex;align-items:center;gap:.7rem;margin-top:.6rem;font-size:var(--step--1)}',
+    '.im-pos input{flex:1;accent-color:var(--ink)}',
+    '.im-leg{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.75rem;color:var(--ink-2);margin-top:.5rem;justify-content:center}',
+    '.im-leg i{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.3rem;vertical-align:-.05em}',
+    '.im-count{text-align:center;font-size:var(--step-1);margin:.3rem 0 0}',
+    '.im-count b{font-size:var(--step-2);font-weight:750}',
+    '.im-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1rem}',
+    '.im-res div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem}',
+    '.im-res b{display:block;font-size:var(--step-2);font-weight:750;font-stretch:82%;line-height:1.1}',
+    '.im-res span{font-size:.75rem;color:var(--ink-2)}',
+    '.im-save{margin-top:.6rem;background:var(--ink);color:var(--panel);border-radius:6px;padding:.85rem 1rem}',
+    '.im-save b{font-size:var(--step-3);font-weight:780;font-stretch:80%;line-height:1}',
+    '.im-save small{display:block;font-size:var(--step--1);opacity:.8;margin-top:.25rem}',
+    '.im-save.neg{background:var(--flag)}',
+    '@media (max-width:860px){.im{grid-template-columns:minmax(0,1fr)}.im-res{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}'
+  ].join('\n');
+  document.head.appendChild(st);
+
+  function seg(opts, key, label) {
+    var g = document.createElement('div'); g.className = 'seg'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', label);
+    opts.forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = o[1];
+      b.addEventListener('click', function () { state[key] = o[0]; draw(); });
+      b._v = o[0]; b._k = key; g.appendChild(b);
+    });
+    return g;
+  }
+
+  root.innerHTML = '';
+  var wrap = document.createElement('div'); wrap.className = 'im'; root.appendChild(wrap);
+  var left = document.createElement('div'), right = document.createElement('div');
+  wrap.appendChild(left); wrap.appendChild(right);
+
+  var ctl = document.createElement('div'); ctl.className = 'im-ctl'; left.appendChild(ctl);
+  var fa = document.createElement('div'); fa.className = 'im-fix';
+  fa.innerHTML = '<h4>Fix A · etch a little longer as the run goes on</h4><p>Add one extra etch cycle from wafer 3 and a second from wafer 7, to make up for the depth the drift takes away.</p>';
+  fa.appendChild(seg([[0, 'Off'], [1, 'On']], 'a', 'Fix A')); ctl.appendChild(fa);
+  var fb = document.createElement('div'); fb.className = 'im-fix';
+  fb.innerHTML = '<h4>Fix B · even out the rim</h4><p>The rim etches about ' + IC.rimMeanExcess.toFixed(1) + ' µm deeper than the centre. How much of that extra depth would a hardware change remove?</p>';
+  fb.appendChild(seg([[0, 'None'], [25, '25 %'], [50, '50 %'], [75, '75 %']], 'rim', 'Fix B')); ctl.appendChild(fb);
+  var fs = document.createElement('div'); fs.className = 'im-fix';
+  fs.innerHTML = '<h4>How strict is the customer?</h4><p>A chip passes if its depth is within this range of the 43.7 µm target.</p>';
+  fs.appendChild(seg([[5, 'Tight · ±5 %'], [10, 'Loose · ±10 %']], 'tol', 'Spec')); ctl.appendChild(fs);
+
+  var map = document.createElement('div'); map.className = 'im-map'; right.appendChild(map);
+  var NSV = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NSV, 'svg'); svg.setAttribute('viewBox', '-108 -108 216 216'); svg.setAttribute('role', 'img');
+  var disc = document.createElementNS(NSV, 'circle'); disc.setAttribute('r', 100); disc.setAttribute('fill', 'var(--ground)'); disc.setAttribute('stroke', 'var(--ink-2)'); disc.setAttribute('stroke-width', '1');
+  svg.appendChild(disc);
+  var ring = document.createElementNS(NSV, 'circle'); ring.setAttribute('r', 80); ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', 'var(--ink-2)'); ring.setAttribute('stroke-dasharray', '3 3'); ring.setAttribute('stroke-width', '.7');
+  svg.appendChild(ring);
+  var sq = sites.map(function (s) {
+    var r = document.createElementNS(NSV, 'rect');
+    r.setAttribute('x', s[0] - 7); r.setAttribute('y', -s[1] - 7); r.setAttribute('width', 14); r.setAttribute('height', 14); r.setAttribute('rx', 2);
+    r.style.transition = 'fill .35s cubic-bezier(.16,1,.3,1)';
+    svg.appendChild(r); return r;
+  });
+  map.appendChild(svg);
+  var count = document.createElement('p'); count.className = 'im-count'; map.appendChild(count);
+  map.insertAdjacentHTML('beforeend', '<div class="im-leg"><span><i style="background:#2f6b4f"></i>good chip</span><span><i style="background:#b9c7d6"></i>too shallow</span><span><i style="background:#c2272d"></i>too deep</span><span>dashed circle: rim starts (8 cm)</span></div>');
+  var pr = document.createElement('label'); pr.className = 'im-pos';
+  pr.innerHTML = '<span>Wafer <b class="im-pn">1</b> of 10</span>';
+  var rng = document.createElement('input'); rng.type = 'range'; rng.min = 1; rng.max = 10; rng.value = 1; rng.setAttribute('aria-label', 'Wafer position in the run');
+  rng.addEventListener('input', function () { state.pos = +rng.value; draw(); });
+  pr.appendChild(rng); map.appendChild(pr);
+  map.insertAdjacentHTML('beforeend', '<p class="note" style="margin:.4rem 0 0;text-align:center">Average of the ten runs at this wafer position.</p>');
+
+  var res = document.createElement('div'); res.className = 'im-res'; left.appendChild(res);
+  var save = document.createElement('div'); save.className = 'im-save'; left.appendChild(save);
+
+  function fmt(x) { return Math.round(x).toLocaleString('en-US'); }
+  function m(x) { return (x < 0 ? '−' : '') + '$' + Math.abs(x).toFixed(1) + 'M'; }
+
+  var prevGood = 0, prevSave = 0, prev = null;
+  function draw() {
+    root.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(state[b._k] === b._v)); });
+    var extra = state.a ? IC.extraByPos[state.pos - 1] : 0, lo = T * (1 - state.tol / 100), hi = T * (1 + state.tol / 100), good = 0;
+    byPos[state.pos - 1].forEach(function (v, i) {
+      var x = v * (1 + extra / 100) - state.rim / 100 * IC.rimExcess[i];
+      var c = x < lo ? '#b9c7d6' : x > hi ? '#c2272d' : '#2f6b4f'; if (c === '#2f6b4f') good++;
+      sq[i].setAttribute('fill', c);
+    });
+    root.querySelector('.im-pn').textContent = state.pos;
+    count.innerHTML = '<b>' + prevGood + '</b> of 89 chips good' + (state.a && extra ? ' <span class="note">(+' + extra + ' cycle' + (extra > 1 ? 's' : '') + ')</span>' : '');
+    svg.setAttribute('aria-label', 'Wafer ' + state.pos + ': ' + good + ' of 89 chips within spec');
+    var g = IC.grid[state.tol + '-' + state.a + '-' + state.rim], g0 = IC.grid[state.tol + '-0-0'];
+    if (!prev) { prev = g; prevGood = good; }
+    res.innerHTML = '<div><b>' + g.chips.toFixed(0) + '</b><span>good chips per wafer, all 88 wafers (today ' + g0.chips.toFixed(0) + ')</span></div>' +
+      '<div><b>' + fmt(g.wafers) + '</b><span>wafers for 1 million good chips (today ' + fmt(g0.wafers) + ')</span></div>' +
+      '<div><b>$' + g.cost.toFixed(1) + 'M</b><span>to etch them at $2,600 a wafer (today $' + g0.cost.toFixed(1) + 'M)</span></div>';
+    var none = !state.a && !state.rim;
+    save.classList.toggle('neg', g.saving < -0.05);
+    save.innerHTML = none ? '<b>Today</b><small>Switch on a fix to see what changes.</small>' :
+      '<b>' + (g.saving >= 0 ? 'Saves ' : 'Costs ') + '<span class="im-amt">' + m(Math.abs(prevSave)).replace('−', '') + '</span></b><small>per million good chips · likely range ' + m(g.lo) + ' to ' + m(g.hi) + ' (re-sampling the ten runs)</small>';
+    /* count from the previous value to the new one so the change is visible */
+    tween(count.querySelector('b'), prevGood, good, function (v) { return Math.round(v); });
+    var amt = save.querySelector('.im-amt');
+    if (amt) tween(amt, Math.abs(prevSave), Math.abs(g.saving), function (v) { return '$' + v.toFixed(1) + 'M'; });
+    res.querySelectorAll('b').forEach(function (b, k) {
+      var to = [g.chips, g.wafers, g.cost][k], from = [prev.chips, prev.wafers, prev.cost][k];
+      tween(b, from, to, [function (v) { return v.toFixed(0); }, function (v) { return fmt(v); }, function (v) { return '$' + v.toFixed(1) + 'M'; }][k]);
+    });
+    if (!reduceMQ.matches && (prev.cost !== g.cost)) save.animate([{ filter: 'brightness(1.35)' }, { filter: 'none' }], { duration: 500, easing: 'cubic-bezier(.16,1,.3,1)' });
+    prevGood = good; prevSave = none ? 0 : g.saving; prev = g;
+  }
+  var reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  function tween(el, from, to, f) {
+    if (reduceMQ.matches || from === to) { el.textContent = f(to); return; }
+    var t0 = performance.now(), dur = 450;
+    var done = false; setTimeout(function () { done = true; el.textContent = f(to); }, dur + 60);
+    (function step(t) { if (done) return; var u = Math.min(1, (t - t0) / dur); u = 1 - Math.pow(1 - u, 3); el.textContent = f(from + (to - from) * u); if (u < 1) requestAnimationFrame(step); })(t0);
+  }
+  draw();
+})();
+
+</script>
+<script>
+/* Control chart (individuals) of wafer-average depth, 88 wafers in run order.
+   Limits: Phase I, from the 88 wafers with Fix A applied (centre ± 3σ, σ = mean moving range within runs / 1.128).
+   Toggle shows the same limits against today's measured wafers. Reads window.DRIE_IC.control. Renders into #control-chart. */
+(function () {
+  'use strict';
+  var root = document.getElementById('control-chart'), IC = window.DRIE_IC;
+  if (!root || !IC) return;
+  var C = IC.control, L = C.limits.comp, W = C.wafers, mode = 'raw';
+
+  var st = document.createElement('style');
+  st.textContent = [
+    '.cc{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1rem}',
+    '.cc-top{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;align-items:center;justify-content:space-between;margin-bottom:.6rem}',
+    '.cc-stat{font-size:var(--step-1)}',
+    '.cc-stat b{font-size:var(--step-2);font-weight:750}',
+    '.cc svg{display:block;width:100%;height:auto;overflow:visible}',
+    '.cc text{font-family:var(--sans);font-size:11px;fill:var(--ink-2)}',
+    '.cc .pt{transition:cy .6s cubic-bezier(.16,1,.3,1),fill .3s}',
+    '.cc-note{font-size:var(--step--1);color:var(--ink-2);margin:.6rem 0 0;max-width:72ch}'
+  ].join('\n');
+  document.head.appendChild(st);
+
+  root.innerHTML = '<div class="cc"><div class="cc-top"><div class="seg" role="group" aria-label="Which wafers">' +
+    '<button type="button" data-m="raw">Today (no fix)</button><button type="button" data-m="comp">With Fix A</button></div>' +
+    '<div class="cc-stat" aria-live="polite"></div></div><div class="cc-plot"></div>' +
+    '<p class="cc-note">Each dot is one wafer\'s average depth, in the order it was etched; gaps separate the ten runs. ' +
+    'Inside the band = normal variation. A dot outside = stop and check.</p></div>';
+  var plot = root.querySelector('.cc-plot'), stat = root.querySelector('.cc-stat');
+
+  var NSV = 'http://www.w3.org/2000/svg', w = 900, h = 300, ml = 52, mr = 92, mt = 12, mb = 30;
+  var GAP = 2, xs = [], x = 0, lastLot = W[0].lot;
+  W.forEach(function (r) { if (r.lot !== lastLot) { x += GAP; lastLot = r.lot; } xs.push(x); x++; });
+  var xmax = x - 1, ymin = 42.8, ymax = 44.9;
+  function X(i) { return ml + xs[i] / xmax * (w - ml - mr); }
+  function Y(v) { return mt + (ymax - v) / (ymax - ymin) * (h - mt - mb); }
+  function el(t, a, p) { var e = document.createElementNS(NSV, t); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+
+  var svg = document.createElementNS(NSV, 'svg'); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h); svg.setAttribute('role', 'img');
+  plot.appendChild(svg);
+  el('rect', { x: ml, y: Y(L.ucl), width: w - ml - mr, height: Y(L.lcl) - Y(L.ucl), fill: '#2f6b4f', 'fill-opacity': .08 });
+  [[L.ucl, 'upper limit'], [L.cl, 'centre'], [L.lcl, 'lower limit']].forEach(function (q, k) {
+    el('line', { x1: ml, x2: w - mr, y1: Y(q[0]), y2: Y(q[0]), stroke: k === 1 ? '#2f6b4f' : '#c2272d', 'stroke-width': k === 1 ? 1.2 : 1.4, 'stroke-dasharray': k === 1 ? '' : '6 4' });
+    var t = el('text', { x: w - mr + 6, y: Y(q[0]) + 4 }); t.textContent = q[1] + ' ' + q[0].toFixed(2);
+  });
+  [43, 43.5, 44, 44.5].forEach(function (v) {
+    var t = el('text', { x: ml - 8, y: Y(v) + 4, 'text-anchor': 'end' }); t.textContent = v.toFixed(1);
+  });
+  var yl = el('text', { x: 12, y: (mt + h - mb) / 2, transform: 'rotate(-90 12 ' + (mt + h - mb) / 2 + ')', 'text-anchor': 'middle' }); yl.textContent = 'Wafer average depth (µm)';
+  var lots = {}; W.forEach(function (r, i) { (lots[r.lot] = lots[r.lot] || []).push(i); });
+  Object.keys(lots).forEach(function (l) {
+    var a = lots[l], cx = (X(a[0]) + X(a[a.length - 1])) / 2;
+    var t = el('text', { x: cx, y: h - 8, 'text-anchor': 'middle' }); t.textContent = 'Run ' + l;
+  });
+  var paths = {}, data = el('g', {}), rings = el('g', {});
+  Object.keys(lots).forEach(function (l) { paths[l] = el('polyline', { fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 1, 'stroke-opacity': .5 }, data); });
+  var pts = W.map(function (r, i) { return el('circle', { cx: X(i), cy: Y(r.raw), r: 4.2, class: 'pt', stroke: 'var(--panel)', 'stroke-width': 1.2 }, data); });
+  var cursor = el('line', { x1: 0, x2: 0, y1: mt, y2: h - mb, stroke: 'var(--rail)', 'stroke-width': 3, opacity: 0 });
+
+  function draw() {
+    root.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.m === mode)); });
+    var out = 0;
+    W.forEach(function (r, i) {
+      var v = r[mode], bad = v < L.lcl || v > L.ucl; if (bad) out++;
+      pts[i].setAttribute('cy', Y(v)); pts[i].setAttribute('fill', bad ? '#c2272d' : 'var(--ink)'); pts[i].setAttribute('r', bad ? 5.2 : 4.2);
+    });
+    Object.keys(lots).forEach(function (l) {
+      paths[l].setAttribute('points', lots[l].map(function (i) { return X(i) + ',' + Y(W[i][mode]); }).join(' '));
+    });
+    stat.innerHTML = '<b>' + out + '</b> of 88 wafers outside the limits';
+    svg.setAttribute('aria-label', 'Control chart: ' + out + ' of 88 wafers outside the limits (' + (mode === 'raw' ? 'today' : 'with Fix A') + ')');
+  }
+  root.querySelectorAll('.seg button').forEach(function (b) { b.addEventListener('click', function () { mode = b.dataset.m; draw(); }); });
+
+  /* live replay: the chart fills wafer by wafer like a running line; points outside the band raise an alarm ring */
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)'), timers = [];
+  var replayBtn = document.createElement('button'); replayBtn.type = 'button'; replayBtn.className = 'cc-replay'; replayBtn.textContent = 'Replay as live';
+  root.querySelector('.cc-top').appendChild(replayBtn);
+  var st2 = document.createElement('style');
+  st2.textContent = '.cc-replay{font:inherit;font-size:var(--step--1);font-weight:650;border:1px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:5px;padding:.4rem .8rem;min-height:2.2rem;cursor:pointer}.cc-replay:hover{background:var(--ink);color:var(--panel)}';
+  document.head.appendChild(st2);
+  function play() {
+    timers.forEach(clearTimeout); timers = []; rings.innerHTML = '';
+    if (reduce.matches) return;
+    var DUR = 2600, x0 = ml, x1 = w - mr;
+    data.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: DUR, easing: 'linear', fill: 'backwards' });
+    cursor.animate([{ transform: 'translateX(' + x0 + 'px)', opacity: 1 }, { transform: 'translateX(' + x1 + 'px)', opacity: 1, offset: .97 }, { transform: 'translateX(' + x1 + 'px)', opacity: 0 }], { duration: DUR + 200, easing: 'linear' });
+    W.forEach(function (r, i) {
+      var v = r[mode]; if (!(v < L.lcl || v > L.ucl)) return;
+      timers.push(setTimeout(function () {
+        var c = el('circle', { cx: X(i), cy: Y(v), r: 5, fill: 'none', stroke: '#c2272d', 'stroke-width': 2 }, rings);
+        c.animate([{ r: 5, opacity: .9 }, { r: 17, opacity: 0 }], { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = function () { c.remove(); };
+      }, (X(i) - x0) / (x1 - x0) * DUR));
+    });
+  }
+  replayBtn.addEventListener('click', play);
+  document.addEventListener('drie:section', function (e) { if (e.detail === 'control') play(); });
+  draw();
+})();
+
+</script>
+<script>
+/* Opening-screen focal moment: a run of ten wafers, replayed. Default view = average of all runs at each wafer
+   position (all 88 wafers, folded into the 10 positions); buttons switch to one real run, where missing wafers show
+   as dashed outlines. Squares coloured good / too shallow / too deep against ±5 % of 43.7 µm (measured depths).
+   Reads window.DRIE_SITES. Renders into #run-replay. Plays when the 'why' section is shown (drie:section event). */
+(function () {
+  'use strict';
+  var root = document.getElementById('run-replay'), D = window.DRIE_SITES;
+  if (!root || !D) return;
+  var T = 43.7, LO = T * 0.95, HI = T * 1.05, sites = D.sites, NS = sites.length;
+  var C = { good: '#2f6b4f', low: '#b9c7d6', high: '#c2272d' };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* views: 0 = average of runs at each position; 1..10 = one real run */
+  var avg = [], nAt = [];
+  for (var p = 1; p <= 10; p++) {
+    var sum = new Array(NS).fill(0), n = 0;
+    Object.keys(D.wafers).forEach(function (k) {
+      if (+k.split('-')[1] !== p) return;
+      D.wafers[k].forEach(function (v, i) { sum[i] += v; }); n++;
+    });
+    avg.push(sum.map(function (s) { return s / n; })); nAt.push(n);
+  }
+  function wafer(run, pos) { return run === 0 ? avg[pos] : (D.wafers[run + '-' + (pos + 1)] || null); }
+  function classify(w) { return w.map(function (v) { return v < LO ? 'low' : v > HI ? 'high' : 'good'; }); }
+  function stats(w) {
+    if (!w) return null;
+    var c = classify(w);
+    return { cls: c, good: c.filter(function (x) { return x === 'good'; }).length, mean: w.reduce(function (a, b) { return a + b; }, 0) / NS };
+  }
+
+  var st = document.createElement('style');
+  st.textContent = [
+    '.rr{background:var(--rail-ink);color:#f5efe0;border-radius:8px;padding:1.2rem 1.3rem 1.1rem;margin:0 0 1.6rem}',
+    '.rr-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.6rem 1.5rem;margin-bottom:.9rem}',
+    '.rr-head h3{margin:0;font-size:var(--step-1);font-weight:700;color:#f5efe0}',
+    '.rr-head p{margin:.15rem 0 0;font-size:var(--step--1);color:#cfc6b0;max-width:56ch}',
+    '.rr-count{text-align:right;line-height:1}',
+    '.rr-count b{display:block;font-size:clamp(2.6rem,6vw,4.2rem);font-weight:780;font-stretch:78%;color:var(--rail);letter-spacing:-.02em}',
+    '.rr-count span{font-size:var(--step--1);color:#cfc6b0}',
+    '.rr-runs{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 1rem}',
+    '.rr-runs button{font:inherit;font-size:.75rem;font-weight:650;color:#f5efe0;background:transparent;border:1px solid #6d6450;border-radius:4px;padding:.3rem .55rem;min-height:2rem;cursor:pointer}',
+    '.rr-runs button:hover{border-color:#f5efe0}',
+    '.rr-runs button[aria-pressed="true"]{background:var(--rail);border-color:var(--rail);color:var(--rail-ink)}',
+    '.rr-runs button:focus-visible,.rr-leg button:focus-visible{outline:2px solid var(--rail);outline-offset:2px}',
+    '.rr-row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.55rem}',
+    '.rr-w{text-align:center;min-width:0}',
+    '.rr-w svg{display:block;width:100%;height:auto}',
+    '.rr-w .lbl{font-size:.75rem;color:#cfc6b0;margin-top:.3rem;line-height:1.3}',
+    '.rr-w .lbl b{display:block;font-size:var(--step-0);color:#f5efe0;font-weight:700}',
+    '.rr-w.cur .lbl b{color:var(--rail)}',
+    '.rr-w.miss .lbl b{color:#8d846f;font-weight:500}',
+    '.rr-leg{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-top:.9rem;font-size:.75rem;color:#cfc6b0;align-items:center}',
+    '.rr-leg i{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.35rem;vertical-align:-.05em}',
+    '.rr-leg button{margin-left:auto;font:inherit;font-weight:650;font-size:var(--step--1);color:var(--rail-ink);background:var(--rail);border:0;border-radius:4px;padding:.35rem .75rem;cursor:pointer;min-height:2rem}',
+    '.rr-leg button:hover{background:#ffc53d}',
+    '@media (max-width:860px){.rr-row{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:.9rem}.rr-count{text-align:left}}'
+  ].join('\n');
+  document.head.appendChild(st);
+
+  root.innerHTML = '<div class="rr"><div class="rr-head"><div><h3 class="rr-title"></h3><p class="rr-sub"></p></div>' +
+    '<div class="rr-count" aria-live="polite"><b></b><span>good chips on wafer <span class="rr-n"></span></span></div></div>' +
+    '<div class="rr-runs" role="group" aria-label="Which wafers to show"></div>' +
+    '<div class="rr-row"></div>' +
+    '<div class="rr-leg"><span><i style="background:' + C.good + '"></i>good chip (within ±5 % of 43.7 µm)</span>' +
+    '<span><i style="background:' + C.low + '"></i>too shallow</span><span><i style="background:' + C.high + '"></i>too deep</span>' +
+    '<button type="button" class="rr-play">Replay the run</button></div></div>';
+  var row = root.querySelector('.rr-row'), countB = root.querySelector('.rr-count b'), countN = root.querySelector('.rr-n');
+  var title = root.querySelector('.rr-title'), sub = root.querySelector('.rr-sub'), runsBox = root.querySelector('.rr-runs');
+
+  var view = 0;
+  [['Average of all runs', 0]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (r) { return ['Run ' + r, r]; })).forEach(function (o) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = o[0]; b._v = o[1];
+    b.addEventListener('click', function () { view = o[1]; render(); play(); });
+    runsBox.appendChild(b);
+  });
+
+  var NSV = 'http://www.w3.org/2000/svg', cells = [];
+  for (var w = 0; w < 10; w++) {
+    var cell = document.createElement('div'); cell.className = 'rr-w';
+    var svg = document.createElementNS(NSV, 'svg'); svg.setAttribute('viewBox', '-104 -104 208 208'); svg.setAttribute('role', 'img');
+    var disc = document.createElementNS(NSV, 'circle'); disc.setAttribute('r', 101); disc.setAttribute('stroke-width', 2);
+    svg.appendChild(disc);
+    var g = document.createElementNS(NSV, 'g'), rects = [];
+    sites.forEach(function (s) {
+      var r = document.createElementNS(NSV, 'rect');
+      r.setAttribute('x', s[0] - 7.5); r.setAttribute('y', -s[1] - 7.5); r.setAttribute('width', 15); r.setAttribute('height', 15); r.setAttribute('rx', 2);
+      g.appendChild(r); rects.push(r);
+    });
+    svg.appendChild(g); cell.appendChild(svg);
+    var lbl = document.createElement('div'); lbl.className = 'lbl'; cell.appendChild(lbl);
+    row.appendChild(cell); cells.push({ cell: cell, svg: svg, disc: disc, g: g, rects: rects, lbl: lbl });
+  }
+
+  var S = [];
+  function render() {
+    runsBox.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b._v === view)); });
+    if (view === 0) {
+      title.textContent = 'A typical run of ten wafers, replayed';
+      sub.textContent = 'Each disc is the average of all ten runs at that position in the run (88 wafers in total). Each square is one chip, coloured by how deep it was actually etched.';
+    } else {
+      title.textContent = 'Run ' + view + ', wafer by wafer';
+      sub.textContent = 'The real wafers of run ' + view + ', in the order they were etched. Same recipe, same machine, no cleaning in between.';
+    }
+    S = cells.map(function (o, k) {
+      var s = stats(wafer(view, k));
+      o.cell.classList.toggle('miss', !s);
+      o.disc.setAttribute('fill', s ? '#3a3628' : 'none');
+      o.disc.setAttribute('stroke', s ? '#6d6450' : '#8d846f');
+      o.disc.setAttribute('stroke-dasharray', s ? '' : '8 7');
+      o.g.style.display = s ? '' : 'none';
+      if (s) o.rects.forEach(function (r, i) { r.setAttribute('fill', C[s.cls[i]]); });
+      o.lbl.innerHTML = s ? '<b>' + s.good + '</b>wafer ' + (k + 1) + '<br>' + s.mean.toFixed(1) + ' µm' +
+        (view === 0 ? '<br>' + nAt[k] + ' runs' : '') : '<b>–</b>wafer ' + (k + 1) + '<br>not measured';
+      o.svg.setAttribute('aria-label', 'Wafer ' + (k + 1) + ': ' + (s ? s.good + ' of 89 chips good' : 'not measured'));
+      return s;
+    });
+    var last = lastIdx(); countB.textContent = S[last].good; countN.textContent = last + 1;
+  }
+  function lastIdx() { for (var k = 9; k >= 0; k--) if (S[k]) return k; return 0; }
+
+  var timers = [];
+  function clear() {
+    timers.forEach(clearTimeout); timers = [];
+    cells.forEach(function (o) { o.cell.classList.remove('cur'); o.g.getAnimations().forEach(function (a) { a.cancel(); }); o.lbl.getAnimations().forEach(function (a) { a.cancel(); }); });
+  }
+  function tick(from, to, el) {
+    if (from === to) { el.textContent = to; return; }
+    var t0 = performance.now(), dur = 260, done = false;
+    setTimeout(function () { done = true; el.textContent = to; }, dur + 60);
+    (function f(t) { if (done) return; var u = Math.min(1, (t - t0) / dur); el.textContent = Math.round(from + (to - from) * u); if (u < 1) requestAnimationFrame(f); })(t0);
+  }
+  function play() {
+    clear();
+    if (reduce.matches) return;
+    var STEP = 380, shown = S[0] ? S[0].good : 0;
+    countB.textContent = shown; countN.textContent = 1;
+    cells.forEach(function (o, k) {
+      if (!S[k]) return;
+      o.g.animate([{ clipPath: 'inset(0 0 100% 0)', opacity: .35 }, { clipPath: 'inset(0 0 0% 0)', opacity: 1 }],
+        { duration: 340, delay: 150 + k * STEP, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+      o.lbl.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 260, delay: 330 + k * STEP, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+      timers.push(setTimeout(function () {
+        cells.forEach(function (q) { q.cell.classList.remove('cur'); }); o.cell.classList.add('cur');
+        tick(shown, S[k].good, countB); shown = S[k].good; countN.textContent = k + 1;
+      }, 330 + k * STEP));
+    });
+  }
+  root.querySelector('.rr-play').addEventListener('click', play);
+  document.addEventListener('drie:section', function (e) { if (e.detail === 'why') play(); });
+  render();
+})();
+
+</script>
+<script>
+/* Cost page: wafers (and dollars) needed for one million good chips — today, with Fix A, with Fix A + Fix B (50 %).
+   Numbers from window.DRIE_IC.grid (±5 % spec). Bars grow and figures count up when the 'cost' section is shown. */
+(function () {
+  'use strict';
+  var root = document.getElementById('cost-bars'), IC = window.DRIE_IC;
+  if (!root || !IC) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var rows = [['Today', IC.grid['5-0-0'], 'var(--silicon)'], ['With Fix A', IC.grid['5-1-0'], 'var(--ok)'], ['With Fix A + Fix B', IC.grid['5-1-50'], 'var(--ok)']];
+  var max = rows[0][1].wafers;
+  var st = document.createElement('style');
+  st.textContent = [
+    '.cb{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;margin:0 0 1.4rem}',
+    '.cb h3{margin:0 0 .8rem;font-size:var(--step-0)}',
+    '.cb-r{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 9rem;gap:.4rem 1rem;align-items:center;padding:.45rem 0}',
+    '.cb-r+.cb-r{border-top:1px solid var(--line)}',
+    '.cb-l{font-weight:650;font-size:var(--step--1)}',
+    '.cb-track{position:relative;height:1.9rem}',
+    '.cb-bar{position:absolute;inset:0 auto 0 0;border-radius:3px;transform-origin:left center;display:flex;align-items:center;padding-left:.6rem;color:#fff;font-weight:700;font-size:var(--step--1);white-space:nowrap}',
+    '.cb-usd{text-align:right;font-size:var(--step-1);font-weight:750;font-stretch:85%}',
+    '.cb-usd small{display:block;font-size:.7rem;font-weight:450;color:var(--ink-2);font-stretch:100%}',
+    '@media (max-width:860px){.cb-r{grid-template-columns:minmax(0,1fr) auto}.cb-track{grid-column:1/-1;grid-row:2}}'
+  ].join('\n');
+  document.head.appendChild(st);
+  root.innerHTML = '<div class="cb"><h3>Wafers needed for one million good chips (tight spec)</h3>' + rows.map(function (r) {
+    return '<div class="cb-r"><div class="cb-l">' + r[0] + '</div><div class="cb-track"><div class="cb-bar" style="width:' + (100 * r[1].wafers / max).toFixed(1) +
+      '%;background:' + r[2] + '"><span data-n="' + r[1].wafers + '">' + r[1].wafers.toLocaleString('en-US') + ' wafers</span></div></div>' +
+      '<div class="cb-usd" data-usd="' + r[1].cost + '">$' + r[1].cost.toFixed(1) + 'M<small>' + r[1].chips.toFixed(0) + ' good chips / wafer</small></div></div>';
+  }).join('') + '</div>';
+  function count(el, to, fmt, dur, delay) {
+    var t0 = performance.now() + delay;
+    var done = false; setTimeout(function () { done = true; el.firstChild.nodeValue = fmt(to); }, delay + dur + 60);
+    (function f(t) { if (done) return; var u = Math.max(0, Math.min(1, (t - t0) / dur)); u = 1 - Math.pow(1 - u, 3); el.firstChild.nodeValue = fmt(to * u); if (u < 1) requestAnimationFrame(f); })(performance.now());
+  }
+  function play() {
+    if (reduce.matches) return;
+    root.querySelectorAll('.cb-r').forEach(function (r, k) {
+      var d = 120 + k * 160;
+      r.querySelector('.cb-bar').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: d, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+      var n = r.querySelector('[data-n]'); count(n, +n.dataset.n, function (v) { return Math.round(v).toLocaleString('en-US') + ' wafers'; }, 700, d);
+      var u = r.querySelector('[data-usd]'); count(u, +u.dataset.usd, function (v) { return '$' + v.toFixed(1) + 'M'; }, 700, d);
+    });
+  }
+  document.addEventListener('drie:section', function (e) { if (e.detail === 'cost') play(); });
 })();
 
 </script>
