@@ -245,6 +245,30 @@ a.stn:hover b { text-decoration: underline; }
 .cols2 ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; }
 .callout { background: color-mix(in srgb, var(--rail) 14%, var(--panel)); border: 1px solid color-mix(in srgb, var(--rail-edge) 45%, var(--line)); border-radius: 6px; padding: .8rem 1rem; margin: 0 0 1.4rem; max-width: 76ch; }
 .callout p { margin: 0; }
+/* title screen: no rail, safelight fills the room */
+body.on-cover header, body.on-cover nav, body.on-cover footer { display: none; }
+body.on-cover .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; }
+body.on-cover main { padding: 0; }
+body.on-cover { background: var(--rail); }
+.cover { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem 3.5rem; align-items: center; padding: clamp(1.5rem, 4vw, 3.5rem) max(16px, 4vw); background: var(--rail); color: var(--rail-ink); }
+.cover h2 { font-size: clamp(3rem, 6.6vw, 6rem); font-weight: 800; font-stretch: 78%; letter-spacing: -.03em; line-height: .95; margin: 0 0 1.2rem; }
+.cover-sub { font-size: var(--step-2); line-height: 1.3; margin: 0 0 2rem; max-width: 26ch; font-weight: 500; }
+.cover-team { font-size: var(--step-1); font-weight: 650; margin: 0 0 .3rem; }
+.cover-meta { font-size: var(--step-0); color: var(--rail-ink-2); margin: 0 0 2.4rem; }
+.cover-go { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin: 0; }
+.cover-go a { display: inline-flex; align-items: center; gap: .6rem; background: var(--rail-ink); color: var(--rail); text-decoration: none; font-weight: 750; font-size: var(--step-1); padding: .8rem 1.5rem; border-radius: 6px; transition: transform .2s cubic-bezier(.16,1,.3,1), box-shadow .2s; }
+.cover-go a::after { content: ""; width: .55rem; height: .55rem; border-top: 2.5px solid currentColor; border-right: 2.5px solid currentColor; transform: rotate(45deg); }
+.cover-go a:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(28,26,20,.25); }
+.cover-go a:focus-visible { outline: 3px solid var(--rail-ink); outline-offset: 3px; }
+.cover-go span { font-size: var(--step--1); color: var(--rail-ink-2); }
+.cover-fig { background: none; border: 0; padding: 0; margin: 0; color: var(--rail-ink); }
+.cover-fig svg { display: block; width: 100%; max-height: 78vh; height: auto; }
+.cover-fig figcaption { color: var(--rail-ink); margin-top: .4rem; max-width: none; font-size: var(--step-1); font-weight: 600; }
+.cover-out b { font-size: var(--step-3); font-weight: 800; font-stretch: 80%; margin-right: .4rem; }
+.cover-out span { display: block; margin-top: .4rem; font-size: var(--step--1); font-weight: 450; color: var(--rail-ink-2); }
+.cover-fig .k { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; margin: 0 .25rem 0 .6rem; vertical-align: -.05em; }
+.cover-fig .k.good { background: #2f6b4f; } .cover-fig .k.low { background: #b9c7d6; } .cover-fig .k.high { background: #c2272d; }
+@media (max-width: 860px) { .cover { grid-template-columns: minmax(0, 1fr); align-content: start; } }
 #why h2 { font-size: clamp(2.3rem, 4.4vw, 3.5rem); letter-spacing: -.02em; margin-bottom: .8rem; }
 /* glossary terms */
 .g { border-bottom: 1.5px dotted var(--ink-2); cursor: help; position: relative; font-style: normal; }
@@ -270,7 +294,7 @@ a.stn:hover b { text-decoration: underline; }
 <div class="shell">
   <header>
     <div class="title">
-      <h1>Bosch DRIE drift study</h1>
+      <h1><a href="#home" style="text-decoration:none">Bosch DRIE drift study</a></h1>
       <p>SYSEN 5300 Six Sigma project · Kaushik Chivukula, Saptarshi Das, Simon Cespedes, Yurui Xu · Final presentation, Dec 4</p>
     </div>
     <button class="switch" id="light" role="switch" aria-checked="false" aria-label="Switch to technical view">
@@ -308,8 +332,22 @@ a.stn:hover b { text-decoration: underline; }
   </nav>
 
   <main>
+    <section id="home" class="cover" hidden>
+      <div class="cover-text">
+        <h2>Same recipe, different chips</h2>
+        <p class="cover-sub">Monitoring and reducing drift and variability in a Bosch deep-silicon etch</p>
+        <p class="cover-team">Kaushik Chivukula · Saptarshi Das · Simon Cespedes · Yurui Xu</p>
+        <p class="cover-meta">SYSEN 5300 Six Sigma project · Final presentation, 4 December 2026</p>
+        <p class="cover-go"><a href="#why">Start</a><span>or press the right arrow key</span></p>
+      </div>
+      <figure class="cover-fig">
+        <div id="cover-mosaic"></div>
+        
+      </figure>
+    </section>
+
     <section id="why" hidden>
-      <h2>Same recipe, different chips</h2>
+      <h2>Why the depth matters</h2>
       <p class="lede p">Many tiny sensors, like the one in your phone that senses motion, are made by cutting deep, narrow trenches into a disc of silicon called a <i class="g" tabindex="0" data-g="A thin disc of pure silicon, here 20 cm across. Hundreds of chips are made on one wafer and then cut apart.">wafer</i>. A plasma machine cuts them about 44 µm deep, roughly half the width of a hair. If a trench comes out too shallow or too deep, the part behaves differently and the chip is thrown away. We used a public dataset from a research lab in Germany: 88 wafers, with the depth measured at 89 spots on each one.</p>
       <p class="lede t">Bosch DRIE, public dataset (Sayyed et al., Fraunhofer ENAS / TU Chemnitz; Zenodo 17122442): 10 lots, 88 wafers × 89 sites. CTQ: Si etch depth. Spec and cost are modelling assumptions (±5 % of 43.7 µm; $2,600/wafer). Replay: per-site mean over lots at each wafer position.</p>
       <div id="run-replay"></div>
@@ -670,10 +708,10 @@ sw.addEventListener('click', () => {
 try { if (localStorage.getItem('drie-light') === 'white') setLight(true); } catch (e) {}
 
 /* sections */
-const story = ['why', 'method', 'overview', 'drift', 'wafer', 'edge', 'cost', 'improve', 'control', 'wrap'];
+const story = ['home', 'why', 'method', 'overview', 'drift', 'wafer', 'edge', 'cost', 'improve', 'control', 'wrap'];
 const ids = story.concat(['data', 'stats', 'spec', 'signals']);
 function route() {
-  const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'why';
+  const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   ids.forEach(s => document.getElementById(s).hidden = s !== id);
   const sec = document.getElementById(id);
   if (!reduce) {
@@ -689,7 +727,8 @@ function route() {
     { duration: 900, delay: 150 + j * 140, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
   const k = story.indexOf(id);
   pgPrev.disabled = k === 0; pgNext.disabled = k === story.length - 1;
-  pgNum.textContent = k < 0 ? 'Appendix' : (k + 1) + ' / ' + story.length;
+  document.body.classList.toggle('on-cover', id === 'home');
+  pgNum.textContent = k < 0 ? 'Appendix' : k === 0 ? 'Title' : k + ' / ' + (story.length - 1);
 }
 /* presenter pager: buttons + arrow keys / PageUp / PageDown walk the story */
 const pager = document.createElement('div'); pager.className = 'pager'; pager.setAttribute('aria-label', 'Presentation navigation');
@@ -698,7 +737,7 @@ pager.innerHTML = '<button type="button" aria-label="Previous section">' + chev(
 document.body.appendChild(pager);
 const [pgPrev, pgNext] = pager.querySelectorAll('button'), pgNum = pager.querySelector('span');
 function step(d) {
-  const cur = location.hash.slice(1) || 'why', k = story.indexOf(cur);
+  const cur = location.hash.slice(1) || 'home', k = story.indexOf(cur);
   const n = k < 0 ? (d > 0 ? 0 : story.length - 1) : Math.min(story.length - 1, Math.max(0, k + d));
   if (story[n] !== cur) location.hash = story[n];
 }
@@ -711,7 +750,7 @@ addEventListener('keydown', e => {
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 route();
-addEventListener('load', () => { scrollTo(0, 0); const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'why'; document.dispatchEvent(new CustomEvent('drie:section', { detail: id })); });
+addEventListener('load', () => { scrollTo(0, 0); const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home'; document.dispatchEvent(new CustomEvent('drie:section', { detail: id })); });
 </script>
 <script>
 /* Map: median over lots of (depth at site − same site on wafer 1 of the same lot), µm, by wafer position.
@@ -2730,6 +2769,168 @@ window.DRIE_IC = {"extraByPos": [0, 0, 1, 1, 1, 1, 2, 2, 2, 2], "cyclesPerWafer"
     });
   }
   document.addEventListener('drie:section', function (e) { if (e.detail === 'cost') play(); });
+})();
+
+</script>
+<script>
+/* Title screen figure: one wafer as a banded contour map of measured Si etch depth (average of all runs at each run
+   position), smoothed between the 89 measured sites (Gaussian kernel, σ = 11 mm). Bands keep the site's meaning:
+   blue = too shallow, green = within ±5 % of 43.7 µm, red = too deep. The map morphs continuously from wafer 1 to
+   wafer 10 and loops while the title screen is visible (rAF, paused when hidden; static for reduced motion).
+   A progress ring shows the position in the run; the centre readout shows the good-chip count (site-level, ±5 %).
+   Reads window.DRIE_SITES. Renders into #cover-mosaic. */
+(function () {
+  'use strict';
+  var root = document.getElementById('cover-mosaic'), D = window.DRIE_SITES;
+  if (!root || !D) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var sites = D.sites, NS = sites.length, T = 43.7, LSL = T * 0.95, USL = T * 1.05;
+
+  /* per-position average maps and site-level good-chip counts */
+  var maps = [], good = [];
+  for (var p = 1; p <= 10; p++) {
+    var sum = new Array(NS).fill(0), n = 0;
+    Object.keys(D.wafers).forEach(function (k) {
+      if (+k.split('-')[1] !== p) return;
+      D.wafers[k].forEach(function (v, i) { sum[i] += v; }); n++;
+    });
+    var m = sum.map(function (s) { return s / n; });
+    maps.push(m); good.push(m.filter(function (v) { return v >= LSL && v <= USL; }).length);
+  }
+
+  /* bands, shallow → deep */
+  var EDGES = [40.5, LSL, 43.7, USL, 47.5, 49.5];
+  var COLS = [[150, 174, 199], [203, 216, 230], [70, 140, 106], [47, 107, 79], [222, 104, 94], [194, 39, 45], [130, 18, 28]];
+  function band(v) { for (var b = 0; b < EDGES.length; b++) if (v < EDGES[b]) return b; return EDGES.length; }
+
+  /* smoothed value of every pixel for each of the 10 positions (computed once) */
+  var N = 360, R = 100, SIG = 11, inside = new Uint8Array(N * N), vals = [];
+  for (p = 0; p < 10; p++) vals.push(new Float32Array(N * N));
+  for (var gy = 0; gy < N; gy++) for (var gx = 0; gx < N; gx++) {
+    var x = ((gx + .5) / N * 2 - 1) * R, y = (1 - (gy + .5) / N * 2) * R, q = gy * N + gx;
+    if (x * x + y * y > R * R) continue;
+    inside[q] = 1;
+    var w = new Float32Array(NS), ws = 0;
+    for (var s = 0; s < NS; s++) { var d2 = (x - sites[s][0]) * (x - sites[s][0]) + (y - sites[s][1]) * (y - sites[s][1]); w[s] = Math.exp(-d2 / (2 * SIG * SIG)); ws += w[s]; }
+    for (p = 0; p < 10; p++) { var v = 0; for (s = 0; s < NS; s++) v += w[s] * maps[p][s]; vals[p][q] = v / ws; }
+  }
+
+  /* ---------- markup: shadow layer, canvas, SVG overlay ---------- */
+  var W = 760, H = 600, CX = 260, CY = 270, RR = 210;
+  var st = document.createElement('style');
+  st.textContent = [
+    '.cw{position:relative;width:100%;aspect-ratio:' + W + '/' + H + '}',
+    '.cw canvas{position:absolute;left:' + ((CX - RR) / W * 100) + '%;top:' + ((CY - RR) / H * 100) + '%;width:' + (2 * RR / W * 100) + '%;height:' + (2 * RR / H * 100) + '%;clip-path:circle(50%)}',
+    '.cw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}'
+  ].join('\n');
+  document.head.appendChild(st);
+  var wrap = document.createElement('div'); wrap.className = 'cw';
+  var NSV = 'http://www.w3.org/2000/svg';
+  function el(t, a, par) { var e = document.createElementNS(NSV, t); for (var k in a) e.setAttribute(k, a[k]); par.appendChild(e); return e; }
+  var under = document.createElementNS(NSV, 'svg'); under.setAttribute('viewBox', '0 0 ' + W + ' ' + H); under.setAttribute('aria-hidden', 'true');
+  el('ellipse', { cx: CX + 6, cy: CY + 14, rx: RR + 4, ry: RR + 2, fill: '#1c1a14', 'fill-opacity': .22 }, under);
+  wrap.appendChild(under);
+  var cv = document.createElement('canvas'); cv.width = cv.height = N; wrap.appendChild(cv);
+  var ctx = cv.getContext('2d'), img = ctx.createImageData(N, N), px = img.data, bandAt = new Int8Array(N * N);
+
+  var svg = document.createElementNS(NSV, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Contour map of etch depth across a wafer, replaying a run from wafer 1 to wafer 10: the rim etches too deep throughout, and the too-shallow region in the centre grows wafer by wafer.');
+  var font = { 'font-family': 'Archivo, Helvetica, Arial, sans-serif', fill: '#1c1a14' };
+  var defs = el('defs', {}, svg);
+  var sheen = el('linearGradient', { id: 'cw-sheen', x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+  el('stop', { offset: '0', 'stop-color': '#fff', 'stop-opacity': '.2' }, sheen);
+  el('stop', { offset: '.38', 'stop-color': '#fff', 'stop-opacity': '0' }, sheen);
+  el('stop', { offset: '.7', 'stop-color': '#000', 'stop-opacity': '0' }, sheen);
+  el('stop', { offset: '1', 'stop-color': '#000', 'stop-opacity': '.18' }, sheen);
+
+  /* run-progress ring: track, ten ticks, arc */
+  var RP = RR + 26, CIRC = 2 * Math.PI * RP;
+  el('circle', { cx: CX, cy: CY, r: RP, fill: 'none', stroke: '#1c1a14', 'stroke-opacity': .16, 'stroke-width': 8 }, svg);
+  var arc = el('circle', { cx: CX, cy: CY, r: RP, fill: 'none', stroke: '#1c1a14', 'stroke-width': 8, 'stroke-linecap': 'round',
+    'stroke-dasharray': CIRC, 'stroke-dashoffset': CIRC, transform: 'rotate(-90 ' + CX + ' ' + CY + ')' }, svg);
+  var ticks = [];
+  for (var k = 0; k < 10; k++) {
+    var a = -Math.PI / 2 + k / 9 * Math.PI * 2 * 0.9;
+    ticks.push(el('circle', { cx: CX + RP * Math.cos(a), cy: CY + RP * Math.sin(a), r: 7, fill: '#f2b01e', stroke: '#1c1a14', 'stroke-width': 2.5 }, svg));
+  }
+  /* sheen, measured spots, bevelled edge, orientation notch */
+  el('circle', { cx: CX, cy: CY, r: RR, fill: 'url(#cw-sheen)' }, svg);
+  var dots = el('g', { fill: '#1c1a14', 'fill-opacity': .45 }, svg), S = RR / R;
+  sites.forEach(function (q) { el('circle', { cx: CX + q[0] * S, cy: CY - q[1] * S, r: 2.4 }, dots); });
+  el('circle', { cx: CX, cy: CY, r: RR, fill: 'none', stroke: '#1c1a14', 'stroke-width': 4 }, svg);
+  el('circle', { cx: CX, cy: CY, r: RR - 4, fill: 'none', stroke: '#fff', 'stroke-opacity': .35, 'stroke-width': 1.5 }, svg);
+  el('path', { d: 'M' + (CX - 9) + ' ' + (CY + RR + 2) + ' L' + CX + ' ' + (CY + RR - 11) + ' L' + (CX + 9) + ' ' + (CY + RR + 2) + ' Z', fill: '#f2b01e', stroke: '#1c1a14', 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+
+  /* centre readout */
+  var tag = el('g', {}, svg);
+  el('rect', { x: CX - 100, y: CY - 42, width: 200, height: 84, rx: 8, fill: '#1c1a14', 'fill-opacity': .86 }, tag);
+  var tw = el('text', Object.assign({ x: CX, y: CY - 8, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 750 }, font, { fill: '#f2b01e' }), tag);
+  var tg = el('text', Object.assign({ x: CX, y: CY + 24, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 500 }, font, { fill: '#f5efe0' }), tag);
+
+  function callout(px_, py, ty, lines) {
+    var tx = CX + RP + 40;
+    el('polyline', { points: px_ + ',' + py + ' ' + (tx - 14) + ',' + ty + ' ' + (tx - 4) + ',' + ty, fill: 'none', stroke: '#1c1a14', 'stroke-width': 2.5 }, svg);
+    el('circle', { cx: px_, cy: py, r: 6, fill: '#1c1a14', stroke: '#f2b01e', 'stroke-width': 2 }, svg);
+    lines.forEach(function (s, i) {
+      var t = el('text', Object.assign({ x: tx + 4, y: ty + 9 + i * 33, 'font-size': 29, 'font-weight': i ? 500 : 750 }, font), svg); t.textContent = s;
+    });
+  }
+  var a1 = -0.32;
+  callout(CX + RR * .975 * Math.cos(a1), CY + RR * .975 * Math.sin(a1), CY - 150, ['Rim', 'etches too deep']);
+  callout(CX + 40, CY + 85, CY + 118, ['Centre', 'turns too shallow,', 'wafer by wafer']);
+
+  var ky = H - 40, kx = CX - RR - 20;
+  [['too shallow', COLS[1]], ['good', COLS[3]], ['too deep', COLS[5]]].forEach(function (kk, i) {
+    var x0 = kx + [0, 150, 250][i];
+    el('rect', { x: x0, y: ky - 15, width: 18, height: 18, rx: 3, fill: 'rgb(' + kk[1] + ')', stroke: '#1c1a14', 'stroke-opacity': .4 }, svg);
+    var t = el('text', Object.assign({ x: x0 + 26, y: ky, 'font-size': 20, 'font-weight': 500 }, font), svg); t.textContent = kk[0];
+  });
+  var nt = el('text', Object.assign({ x: kx, y: ky + 30, 'font-size': 18, 'font-weight': 450, 'fill-opacity': .8 }, font), svg);
+  nt.textContent = 'dots: the 89 measured spots; colour smoothed between them';
+  wrap.appendChild(svg);
+  root.appendChild(wrap);
+
+  /* ---------- drawing ---------- */
+  function draw(f) {                     /* f in [0, 9]: run position, fractional between wafers */
+    var i = Math.min(8, Math.floor(f)), t = f - i, A = vals[i], B = vals[i + 1], q;
+    for (q = 0; q < N * N; q++) bandAt[q] = inside[q] ? band(A[q] + (B[q] - A[q]) * t) : -1;
+    for (q = 0; q < N * N; q++) {
+      var b = bandAt[q], o = q * 4;
+      if (b < 0) { px[o + 3] = 0; continue; }
+      var dn = q + N;
+      var edge = ((q % N) < N - 1 && bandAt[q + 1] >= 0 && bandAt[q + 1] !== b) || (dn < N * N && bandAt[dn] >= 0 && bandAt[dn] !== b);
+      var c = COLS[b];
+      if (edge) { px[o] = 28; px[o + 1] = 26; px[o + 2] = 20; px[o + 3] = 200; }
+      else { px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = 255; }
+    }
+    ctx.putImageData(img, 0, 0);
+    tw.textContent = 'wafer ' + (Math.round(f) + 1) + ' of 10';
+    tg.textContent = Math.round(good[i] + (good[i + 1] - good[i]) * t) + ' good chips';
+    arc.setAttribute('stroke-dashoffset', CIRC * (1 - 0.9 * f / 9));
+    ticks.forEach(function (tk, j) { tk.setAttribute('fill', j <= f + 1e-6 ? '#1c1a14' : '#f2b01e'); });
+  }
+
+  /* loop: 1 → 10 (eased per step), hold, fade back to 1, repeat */
+  var STEP = 620, HOLD = 1600, FADE = 380, CYCLE = 9 * STEP + HOLD + FADE * 2;
+  var raf = 0, t0 = 0, running = false;
+  function ease(u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
+  function frame(now) {
+    if (!running) return;
+    var e = (now - t0) % CYCLE, f, op = 1;
+    if (e < 9 * STEP) { var kk = Math.floor(e / STEP); f = kk + ease((e - kk * STEP) / STEP); }
+    else if (e < 9 * STEP + HOLD) f = 9;
+    else if (e < 9 * STEP + HOLD + FADE) { f = 9; op = 1 - (e - 9 * STEP - HOLD) / FADE; }
+    else { f = 0; op = (e - 9 * STEP - HOLD - FADE) / FADE; }
+    cv.style.opacity = (0.25 + 0.75 * op).toFixed(3);
+    draw(f);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (running || reduce.matches) return; running = true; t0 = performance.now(); raf = requestAnimationFrame(frame); }
+  function stop() { running = false; cancelAnimationFrame(raf); cv.style.opacity = 1; }
+  function onCover() { return document.body.classList.contains('on-cover'); }
+  document.addEventListener('drie:section', function (e) { if (e.detail === 'home') start(); else stop(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (onCover()) start(); });
+  draw(9);
 })();
 
 </script>
