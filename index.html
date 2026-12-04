@@ -270,6 +270,25 @@ body.on-cover { background: var(--rail); }
 .cover-fig .k.good { background: #2f6b4f; } .cover-fig .k.low { background: #b9c7d6; } .cover-fig .k.high { background: #c2272d; }
 @media (max-width: 860px) { .cover { grid-template-columns: minmax(0, 1fr); align-content: start; } }
 #why h2 { font-size: clamp(2.3rem, 4.4vw, 3.5rem); letter-spacing: -.02em; margin-bottom: .8rem; }
+/* one-screen poster summary */
+.pst { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.pst-b { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1.1rem 1rem; }
+.pst-b h3 { margin: 0 0 .5rem; font-size: var(--step-0); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); }
+.pst-b ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; font-size: var(--step--1); }
+.pst-q, .pst-r { grid-column: 1 / -1; }
+.pst-q { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.pst-q h3 { color: var(--rail); }
+.pst-q p { margin: 0; font-size: var(--step-2); font-weight: 650; line-height: 1.3; max-width: 60ch; }
+.pst-d { grid-column: 1 / -1; }
+.pst-f { margin: 0; padding: .7rem; align-self: start; }
+.pst-f figcaption { margin-top: .5rem; }
+.pst-d ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+.qoi { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.qoi li { border-top: 4px solid var(--rail); padding-top: .6rem; }
+.qoi b { display: block; font-size: var(--step-3); font-weight: 780; font-stretch: 80%; line-height: 1.05; }
+.qoi span { display: block; font-size: var(--step--1); margin-top: .25rem; }
+.qoi em { display: block; font-style: normal; font-size: var(--step--1); color: var(--ink-2); margin-top: .35rem; }
+@media (max-width: 860px) { .pst, .qoi, .pst-d ul { grid-template-columns: minmax(0, 1fr); } }
 /* glossary terms */
 .g { border-bottom: 1.5px dotted var(--ink-2); cursor: help; position: relative; font-style: normal; }
 .g:focus { outline: none; border-bottom-color: var(--ink); }
@@ -322,7 +341,7 @@ body.on-cover { background: var(--rail); }
       <li><a href="#cost">7 · What it costs<small>Chips and dollars</small></a></li>
       <li><a href="#improve">8 · Improve<small>Two fixes, simulated</small></a></li>
       <li><a href="#control">9 · Control<small>Keep it fixed</small></a></li>
-      <li><a href="#wrap">10 · Conclusion<small>Limits and next steps</small></a></li>
+      <li><a href="#poster">10 · Summary and conclusion<small>The poster on one screen</small></a></li>
       <li class="sep">Appendix</li>
       <li><a href="#data">Where the data came from<small>Source and codebook</small></a></li>
       <li><a href="#stats">How we tested it<small>Statistics</small></a></li>
@@ -377,25 +396,25 @@ body.on-cover { background: var(--rail); }
         <div class="finding" data-fig="figs/01_drift.png" data-cp="Raw wafer means, the shared regression line, and each lot's own slope." data-ct="a, wafer means. b, OLS with lot fixed effects, slope −0.119 µm/wafer. c, per-lot slopes, 95% CI." tabindex="0">
           <div class="val">−0.119<small>µm per wafer</small></div>
           <p><span class="chip conf">Confirmed</span><span class="p">Each wafer in a run etches a little shallower than the one before, about 1 µm less by the tenth. It happens in every one of the ten runs.</span><span class="t">Shared within-lot slope −0.119 µm/wafer (95% CI −0.134 to −0.104), R² 0.79. All 10 lot slopes negative; lot-mean t interval −0.139 to −0.100.</span></p>
-          <a class="go" href="#drift">See figure 1 →</a>
+          <a class="go" href="#drift">Full size on page 4 →</a>
           <img class="thumb" src="figs/01_drift.png" alt="" loading="lazy">
         </div>
         <div class="finding" data-fig="figs/03_wafer_maps_nu.png" data-cp="Average depth across the wafer and where depth is lost over a run: the rim in both cases." data-ct="a, mean depth; b, slope-based wafer 1→10 loss (interpolated between 89 sites); c, NU median and IQR." tabindex="0">
           <div class="val">98.8 %<small>of variation within a wafer</small></div>
           <p><span class="chip conf">Confirmed</span><span class="p">Most of the variation is across a single wafer, not between wafers. The outer rim etches about 50 µm deep, the middle about 41 µm.</span><span class="t">Within-wafer share of point variance 98.8 %. Outer ring (r &gt; 90 mm) 49.8 µm vs 41.2 µm for r ≤ 60 mm. NU 8.26 % whole wafer, 3.27 % without the outer ring.</span></p>
-          <a class="go" href="#wafer">See figures 2–3 →</a>
+          <a class="go" href="#wafer">Full size on page 5 →</a>
           <img class="thumb" src="figs/03_wafer_maps_nu.png" alt="" loading="lazy">
         </div>
         <div class="finding" data-fig="figs/05_change_vs_wafer1.png" data-cp="Each wafer compared with the first of its run. Blue means shallower; the rim turns blue first." data-ct="a, median Δ vs wafer 1 by position; b, regional Δ, mean ± 95% CI across lots." tabindex="0">
           <div class="val">1.4×<small>faster drift at the edge</small></div>
           <p><span class="chip conf">Confirmed</span><span class="p">The edge also loses depth fastest as the run goes on.</span><span class="t">Lot fixed-effects slopes: −0.147 µm/wafer for r &gt; 80 mm (95% CI −0.167 to −0.128) vs −0.103 for r ≤ 80 mm (−0.116 to −0.090); lot bootstrap ratio 1.43× (1.32–1.54). Outer ring r &gt; 90 vs r ≤ 60 mm: 1.65×.</span></p>
-          <a class="go" href="#edge">See figure 5 →</a>
+          <a class="go" href="#edge">Full size on page 6 →</a>
           <img class="thumb" src="figs/05_change_vs_wafer1.png" alt="" loading="lazy">
         </div>
         <div class="finding" data-fig="figs/04_top_params.png" data-cp="Machine sensor readings against depth. The colours show they mostly follow wafer order." data-ct="Within-lot associations, lot means removed; r before and after removing wafer number." tabindex="0">
           <div class="val">0.221<small>vs ≥ 0.277 µm error</small></div>
           <p><span class="chip expl">Exploratory</span><span class="p">The machine's own sensors move with the drift, but they don't predict it any better than simply counting wafers.</span><span class="t">Platen RF Vpp and source RF reflected power correlate with depth within lot (r ≈ −0.8), but leave-one-lot-out RMSE is 0.221 µm for wafer number vs ≥ 0.277 µm for signal-only models. Candidates for monitoring, not root causes.</span></p>
-          <a class="go" href="#signals">See figure 4 →</a>
+          <a class="go" href="#signals">Full size in the appendix →</a>
           <img class="thumb" src="figs/04_top_params.png" alt="" loading="lazy">
         </div>
       </div>
@@ -418,6 +437,8 @@ body.on-cover { background: var(--rail); }
       <h2>Each wafer comes out shallower</h2>
       <p class="lede p">Same recipe, same machine, no cleaning in between, yet every wafer etches a little less deeply than the one before it. One likely reason: deposits slowly build up on the chamber walls and change the plasma.</p>
       <ul class="keys"><li><b>−0.119 µm</b><span>per wafer</span></li><li><b>≈ 1.07 µm</b><span>wafer 1 → 10</span></li><li><b>10 / 10</b><span>lots drift down</span></li></ul>
+      <figure><img src="figs/report_fig2_drift_by_conditioning.png" alt="Average etch depth against wafer number for every run, coloured by chamber cleaning; all runs fall from about 44.2 to 43.2 µm. Right: repeat runs with the same cleaning follow the same path.">
+        <figcaption><b>Report Fig. 2.</b> <span class="p">Every run, whatever the chamber cleaning, gets shallower from wafer 1 to wafer 10. Right: runs with the same cleaning repeated (3C; 3C-SiO₂) follow nearly the same path, so the drift is reproducible.</span><span class="t">Wafer-mean Si etch depth by wafer position for each lot, by conditioning; right panels: repeat conditionings (lots 1 and 9; lots 7, 8 and 10). Pooled within-lot slope −0.119 µm/wafer (95 % CI −0.134 to −0.104).</span></figcaption></figure>
       <figure><img src="figs/01_drift.png" alt="Three panels: raw wafer-mean depths falling with wafer position, a single fitted regression line through lot-adjusted data, and per-lot slopes all below zero.">
         <figcaption><span class="p">Left: the raw measurements. Middle: once each run's starting depth is lined up, all 88 wafers fall along one line. Right: every run, fitted on its own, slopes downward.</span><span class="t">a, wafer means by position. b, OLS with lot fixed effects, slope −0.119 µm/wafer, 95% band. c, per-lot OLS slopes with 95% CI; shaded band is the t interval across lot slopes.</span></figcaption></figure>
       <figure class="t"><img src="figs/01b_drift_by_lot.png" alt="Ten small panels, one per lot, each with its own fitted line."><figcaption>Each lot with its own straight-line fit, drawn only over the wafers it has.</figcaption></figure>
@@ -443,6 +464,7 @@ body.on-cover { background: var(--rail); }
       <figure><img src="figs/05_change_vs_wafer1.png" alt="Nine wafer maps of change since wafer 1 turning progressively blue, and lines by wafer region.">
         <figcaption><span class="p">Each map compares a wafer with the first wafer of its run. Blue means shallower. The rim turns blue first and ends up bluest.</span><span class="t">a, median Δ vs wafer 1 of the same lot, by position; symmetric colour scale. b, regional Δ, mean ± 95% CI across lots. Wafer 1 is a single reference; lots 6–8 show a first-wafer effect.</span></figcaption></figure>
       <p class="note">The maps show an earlier and larger decline at the edge, followed by the centre. They do not show anything physically moving inward.</p>
+      <p class="note">Why 1.37 vs 0.74 µm here but “1.43× faster” in the summary? These two numbers compare the outermost ring (beyond 9 cm) with the very middle (within 6 cm). The 1.43× compares the whole rim (beyond 8 cm) with everything inside it, using the fitted slope. Wider regions give a smaller ratio; both say the rim drifts faster.</p>
       <p class="onward"><a href="#cost">Next: what this costs →</a></p>
     </section>
 
@@ -478,6 +500,8 @@ body.on-cover { background: var(--rail); }
       </ol>
       <div id="cost-bars"></div>
       <p class="note" style="margin:-.6rem 0 1.4rem">Today only 37 of 89 chips per wafer pass, so one million good chips takes 27,060 wafers, or $70.4M. With a loose spec (±10 %): 71 good chips, $36.5M.</p>
+      <figure style="margin-bottom:1.4rem"><img src="figs/report_fig6_financial_bootstrap.png" alt="Left: histograms of modelled savings from 10,000 bootstrap samples; tight spec centred near $15M, loose spec just below zero. Right: medians with 95 % intervals.">
+        <figcaption><b>Report Fig. 6.</b> Savings per million good chips if the drift were removed completely, from 10,000 resamples of whole runs. Tight spec (±5 %): <b>$14.9M</b> (95 % range $12.1M to $17.3M), the same with or without the outer rim. Loose spec (±10 %): <b>−$1.0M</b> (−$1.2M to −$0.8M), because removing the drift keeps the already-too-deep rim deeper. This is the report's ideal case; the practical cycle schedule (Fix A) gives $14.0M.</figcaption></figure>
       <div class="callout"><p><b>Why chips fail.</b> In the middle of the wafer, 55 % of chips fail because they are too <i>shallow</i>. At the rim, 65 % fail because they are too <i>deep</i>. The drift makes the middle worse; the rim needs its own fix.</p></div>
       <p class="note"><b>How sure are we?</b> We repeated every cost calculation 4,000 times, each time drawing 10 runs at random from our 10 (some twice, some not at all). The spread of the answers is the “likely range” shown on the next page. It covers run-to-run variation, not uncertainty in prices.</p>
       <p class="onward"><a href="#improve">Next: two fixes →</a></p>
@@ -518,43 +542,7 @@ body.on-cover { background: var(--rail); }
           <tr><td><b>Rim minus middle depth</b></td><td>Every run</td><td>About 6.2 µm</td><td>Inspect the edge hardware. In our data this gap grew by 0.03 µm per run.</td></tr>
           <tr><td><b>Machine sensors</b> (RF voltage)</td><td>Live</td><td>Early warning only</td><td>Look closer. They follow the drift, but predict it no better than counting wafers.</td></tr>
         </tbody></table></div>
-      <p class="onward"><a href="#wrap">Next: conclusion →</a></p>
-    </section>
-
-    <section id="wrap" hidden>
-      <h2>What we conclude</h2>
-      <div class="cols2">
-        <div>
-          <h3>Findings</h3>
-          <ul>
-            <li>Every wafer etches about 0.12 µm shallower than the one before, in all 10 runs, whatever the chamber cleaning.</li>
-            <li>The rim etches about 6 µm deeper than the middle and drifts 1.4× faster.</li>
-            <li>With a tight spec, only 37 of 89 chips per wafer pass.</li>
-          </ul>
-          <h3>Recommendations</h3>
-          <ul>
-            <li><b>Now:</b> add one etch cycle from wafer 3 and another from wafer 7 (Fix A). No new hardware, only 6–12 seconds more on later wafers. Simulated saving about $14M per million good chips at our assumed spec.</li>
-            <li><b>Next:</b> test a rim hardware change (Fix B). Halving the extra rim depth plus Fix A: 55 good chips, about $23M saved ($20–26M).</li>
-            <li><b>Always:</b> run the control chart and the control plan.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Limitations</h3>
-          <ul>
-            <li>Test wafers, not a product: the 89 squares stand in for chips, and the target and spec are our assumptions.</li>
-            <li>Prices are a service price list, not a factory's costs.</li>
-            <li>One machine, 10 runs, summer 2024. Run order is mixed up with the cleaning type, so we cannot fully separate the two.</li>
-            <li>The fixes are simulations. They assume depth grows in step with the number of cycles and that nothing else changes.</li>
-          </ul>
-          <h3>Next steps</h3>
-          <ul>
-            <li>Run one batch with the Fix A schedule and measure it.</li>
-            <li>Get the real product spec and recompute the savings.</li>
-            <li>Design a small experiment on the edge hardware.</li>
-          </ul>
-        </div>
-      </div>
-      <p class="onward" style="font-size:var(--step-2)">Thank you. Questions?</p>
+      <p class="onward"><a href="#poster">Next: summary and conclusion →</a></p>
     </section>
 
     <section id="spec" hidden>
@@ -569,6 +557,42 @@ body.on-cover { background: var(--rail); }
       <p class="lede">These sensor readings rise and fall with the drift, but most of that is because they also change with wafer count. They are candidates for monitoring, not causes.</p>
       <figure><img src="figs/04_top_params.png" alt="Three scatter plots of process signals against etch depth within lot, coloured by wafer number.">
         <figcaption>Within-lot associations (lot means removed). Titles give the correlation before and after removing wafer number.</figcaption></figure>
+    </section>
+
+    <section id="poster" hidden>
+      <h2>Summary and conclusion</h2>
+      <p class="lede" style="margin-bottom:1rem"><b>Bosch DRIE</b> (deep reactive-ion etching) is how many tiny sensors are made: a plasma machine cuts deep, narrow trenches, about 44 µm, into a silicon wafer by repeating a short “etch, then protect the walls” cycle. Every chip on the wafer needs the same depth.</p>
+      <div class="pst">
+        <div class="pst-b pst-q"><h3>Research question</h3>
+          <p>How much does etch depth drift from wafer to wafer, and vary across each wafer, in a Bosch deep-silicon etch? And what would fixing it be worth?</p></div>
+        <div class="pst-b"><h3>Data</h3><ul>
+          <li>Public dataset: Fraunhofer ENAS / TU Chemnitz, etched Jul–Aug 2024</li>
+          <li>10 runs, 88 wafers, depth measured at the same 89 spots on each: 7,832 depths</li>
+          <li>Same recipe on every wafer; only the chamber cleaning before each run varied</li></ul></div>
+        <div class="pst-b"><h3>Method</h3><ul>
+          <li>Regression of depth on wafer number, with a separate starting level per run</li>
+          <li>Paired comparisons within each run (rim vs centre, last vs first wafers)</li>
+          <li>95 % ranges by resampling whole runs (bootstrap)</li>
+          <li>Two fixes simulated on the measured depths; control chart from the result</li></ul></div>
+        <div class="pst-b pst-r"><h3>Results: three numbers for decision makers</h3>
+          <ol class="qoi">
+            <li><b>−0.119 µm</b><span>per wafer: the drift (95 % CI −0.134 to −0.104)</span><em>A run of 10 loses about 1 µm, so the recipe has to plan for it.</em></li>
+            <li><b>1.43×</b><span>faster drift at the rim than the centre (95 % CI 1.32 to 1.54)</span><em>The rim goes out of spec first, so it is what to watch.</em></li>
+            <li><b>$22.9M</b><span>saved per million good chips with both fixes (95 % range $20.0M to $25.6M)</span><em>Fix A alone, a recipe change: $14.0M ($11.9M to $15.9M).</em></li>
+          </ol></div>
+        <figure class="pst-f"><img src="figs/report_fig2_drift_by_conditioning.png" alt="Average etch depth against wafer number for every run; all runs fall from about 44.2 to 43.2 µm, and repeat runs follow the same path.">
+          <figcaption><b>Report Fig. 2.</b> Every run gets shallower from wafer 1 to 10, whatever the chamber cleaning; repeat runs follow the same path.</figcaption></figure>
+        <figure class="pst-f"><img src="figs/report_fig6_financial_bootstrap.png" alt="Bootstrap histograms and 95 % intervals of modelled savings per million good chips if the drift were removed.">
+          <figcaption><b>Report Fig. 6.</b> Saving per million good chips if the drift were removed completely, with 95 % intervals from 10,000 resamples: $14.9M ($12.1M to $17.3M) at ±5 %; −$1.0M at ±10 %.</figcaption></figure>
+        <div class="pst-b pst-d"><h3>Discussion: what it means</h3><ul>
+          <li><b>Do now:</b> add one etch cycle from wafer 3 and a second from wafer 7 (Fix A)</li>
+          <li><b>Test next:</b> a hardware change that halves the extra rim depth (Fix B)</li>
+          <li><b>Keep it fixed:</b> control chart of wafer average depth, limits 43.49–44.81 µm</li>
+          <li><b>Limits:</b> test wafers, assumed spec (±5 % of 43.7 µm) and prices; fixes are simulations; run order is mixed up with the cleaning type</li>
+          <li><b>Next steps:</b> run one batch with the Fix A schedule, get the real product spec, test the edge hardware</li></ul></div>
+      </div>
+      <p class="note" style="margin-top:.8rem">95 % range: how much each number could move if the study were repeated with ten different runs (we resample whole runs). Rim = beyond 8 cm from the centre. Money assumes a tight spec (±5 % of 43.7 µm) and $2,600 per wafer.</p>
+      <p class="onward" style="font-size:var(--step-2)">Thank you. Questions?</p>
     </section>
 
     <section id="data" hidden>
@@ -708,7 +732,7 @@ sw.addEventListener('click', () => {
 try { if (localStorage.getItem('drie-light') === 'white') setLight(true); } catch (e) {}
 
 /* sections */
-const story = ['home', 'why', 'method', 'overview', 'drift', 'wafer', 'edge', 'cost', 'improve', 'control', 'wrap'];
+const story = ['home', 'why', 'method', 'overview', 'drift', 'wafer', 'edge', 'cost', 'improve', 'control', 'poster'];
 const ids = story.concat(['data', 'stats', 'spec', 'signals']);
 function route() {
   const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
@@ -2834,7 +2858,7 @@ window.DRIE_IC = {"extraByPos": [0, 0, 1, 1, 1, 1, 2, 2, 2, 2], "cyclesPerWafer"
   var ctx = cv.getContext('2d'), img = ctx.createImageData(N, N), px = img.data, bandAt = new Int8Array(N * N);
 
   var svg = document.createElementNS(NSV, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', 'Contour map of etch depth across a wafer, replaying a run from wafer 1 to wafer 10: the rim etches too deep throughout, and the too-shallow region in the centre grows wafer by wafer.');
+  svg.setAttribute('aria-label', 'Contour map of etch depth across a wafer, replaying a run from wafer 1 to wafer 10: the rim etches too deep throughout, and the centre gets shallower wafer by wafer, so the area below the assumed spec grows.');
   var font = { 'font-family': 'Archivo, Helvetica, Arial, sans-serif', fill: '#1c1a14' };
   var defs = el('defs', {}, svg);
   var sheen = el('linearGradient', { id: 'cw-sheen', x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
@@ -2877,7 +2901,7 @@ window.DRIE_IC = {"extraByPos": [0, 0, 1, 1, 1, 1, 2, 2, 2, 2], "cyclesPerWafer"
   }
   var a1 = -0.32;
   callout(CX + RR * .975 * Math.cos(a1), CY + RR * .975 * Math.sin(a1), CY - 150, ['Rim', 'etches too deep']);
-  callout(CX + 40, CY + 85, CY + 118, ['Centre', 'turns too shallow,', 'wafer by wafer']);
+  callout(CX + 40, CY + 85, CY + 118, ['Centre', 'a little shallower', 'with every wafer']);
 
   var ky = H - 40, kx = CX - RR - 20;
   [['too shallow', COLS[1]], ['good', COLS[3]], ['too deep', COLS[5]]].forEach(function (kk, i) {
